@@ -493,7 +493,9 @@ object RecordRegistry {
             startTime = { it.time },
             points = { listOf(Point(it.time, it.heartRateVariabilityMillis)) },
             summary = { Formatting.number(it.heartRateVariabilityMillis) + "${Formatting.UNIT_SPACE}ms" },
-            tile = TileSpec(TileSpec.Form.NUMBER, markReadings = true, nightlyStatus = true),
+            // Written once a night, often hours into the morning: until it arrives, the last
+            // night's, dated, rather than an empty tile beside a trend arrow.
+            tile = TileSpec(TileSpec.Form.NUMBER, markReadings = true, nightlyStatus = true, carryLastReading = true),
         ),
         RecordTypeSpec(
             type = OxygenSaturationRecord::class,
@@ -557,6 +559,9 @@ object RecordRegistry {
                 dailyValue = true,
                 usualRange = true,
                 personalRecord = RecordKind.LOWEST,
+                // One a day, written when the writer gets to it -- a user's tile stood empty
+                // all morning while "Changes this week" listed the type. Carried, dated.
+                carryLastReading = true,
             ),
         ),
         RecordTypeSpec(

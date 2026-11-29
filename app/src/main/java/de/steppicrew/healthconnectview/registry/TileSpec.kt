@@ -113,8 +113,10 @@ data class TileSpec(
      *
      * For measurements taken now and then that describe a state rather than a day: a weight
      * from Monday is still the best answer to "what do I weigh" on Wednesday, where Monday's
-     * steps say nothing about Wednesday's. The date always travels with the carried value, so
-     * it cannot pass for a reading taken on the day shown.
+     * steps say nothing about Wednesday's. Also for values a writer posts once a day at a time
+     * of its own, resting heart rate and HRV, so the morning shows yesterday's rather than a
+     * blank. The date always travels with the carried value, so it cannot pass for a reading
+     * taken on the day shown.
      */
     val carryLastReading: Boolean = false,
     /**
