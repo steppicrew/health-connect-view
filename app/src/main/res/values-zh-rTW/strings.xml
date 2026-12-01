@@ -486,6 +486,8 @@
     <string name="detail_empty_body">已允許存取，但所選期間內沒有寫入這個類型的資料。請試試更長的期間。</string>
     <string name="detail_latest_value">最近紀錄：%1$s</string>
     <string name="detail_error_title">無法讀取資料</string>
+    <string name="rate_limit_title">Health Connect 暫停了要求</string>
+    <string name="rate_limit_body">這個應用程式在短時間內向 Health Connect 要求資料過於頻繁，因此 Health Connect 暫時拒絕新的要求。您的資料不受影響。請幾分鐘後再試一次。</string>
     <string name="detail_written_by">寫入者：%1$s</string>
     <string name="source_phone_sensors">這支手機</string>
     <string name="session_sleep">睡眠</string>

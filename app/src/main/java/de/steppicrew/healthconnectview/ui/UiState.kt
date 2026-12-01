@@ -1,5 +1,7 @@
 package de.steppicrew.healthconnectview.ui
 
+import de.steppicrew.healthconnectview.health.isRateLimited
+
 /**
  * Screen state.
  *
@@ -11,6 +13,15 @@ sealed interface UiState<out T> {
     data object Loading : UiState<Nothing>
     data object NoPermission : UiState<Nothing>
     data object Empty : UiState<Nothing>
-    data class Error(val message: String) : UiState<Nothing>
+    /**
+     * A read that failed. [rateLimited] where Health Connect refused it because the app had
+     * asked too often: then waiting fixes it, and the screen says so instead of showing
+     * Health Connect's own English message.
+     */
+    data class Error(val message: String, val rateLimited: Boolean = false) : UiState<Nothing> {
+        companion object {
+            fun of(e: Throwable): Error = Error(e.message ?: e.javaClass.simpleName, e.isRateLimited())
+        }
+    }
     data class Data<T>(val value: T) : UiState<T>
 }

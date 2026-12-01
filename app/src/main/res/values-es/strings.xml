@@ -512,6 +512,8 @@
     <string name="detail_empty_body">El acceso está permitido, pero no se escribieron datos de este tipo en el periodo elegido. Prueba con un periodo más largo.</string>
     <string name="detail_latest_value">Último registro el %1$s</string>
     <string name="detail_error_title">No se han podido leer los datos</string>
+    <string name="rate_limit_title">Health Connect está pausando las solicitudes</string>
+    <string name="rate_limit_body">Esta aplicación ha pedido datos a Health Connect demasiadas veces en poco tiempo, por lo que Health Connect rechaza nuevas solicitudes durante un rato. Tus datos no se ven afectados. Vuelve a intentarlo en unos minutos.</string>
     <string name="detail_written_by">Escrito por %1$s</string>
     <string name="source_phone_sensors">Este teléfono</string>
     <string name="session_sleep">Sueño</string>

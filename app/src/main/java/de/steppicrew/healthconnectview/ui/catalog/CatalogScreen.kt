@@ -47,6 +47,8 @@ import de.steppicrew.healthconnectview.registry.RecordTypeSpec
 import de.steppicrew.healthconnectview.ui.components.LoadingView
 import de.steppicrew.healthconnectview.ui.components.OnResume
 import de.steppicrew.healthconnectview.ui.components.MessageView
+import de.steppicrew.healthconnectview.ui.components.RateLimitNotice
+import de.steppicrew.healthconnectview.ui.components.recentlyRateLimited
 
 /**
  * Every supported type is listed, always — including ones with no data and ones the user has
@@ -65,6 +67,7 @@ fun CatalogScreen(
     onOpenInsights: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val limited = recentlyRateLimited()
     val activity = LocalActivity.current
     val pro by AppEntitlements.current.pro.collectAsStateWithLifecycle()
 
@@ -107,6 +110,12 @@ fun CatalogScreen(
             )
 
             else -> LazyColumn(modifier = Modifier.padding(padding)) {
+                // One reason for every "Couldn't load" below, where Health Connect's quota is it.
+                if (state.status.containsValue(TypeStatus.FAILED) && limited) {
+                    item(key = "rate_limit") {
+                        RateLimitNotice(Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                    }
+                }
                 // Across every type, so it leads the list of them rather than sitting in one.
                 item(key = "insights") {
                     val unlocked = pro.allows(Feature.INSIGHTS)

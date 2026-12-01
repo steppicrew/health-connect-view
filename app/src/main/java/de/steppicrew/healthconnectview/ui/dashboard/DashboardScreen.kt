@@ -90,6 +90,8 @@ import de.steppicrew.healthconnectview.ui.components.RefreshBox
 import de.steppicrew.healthconnectview.ui.components.LoadingView
 import de.steppicrew.healthconnectview.ui.components.SlowLoadingPill
 import de.steppicrew.healthconnectview.ui.components.MessageView
+import de.steppicrew.healthconnectview.ui.components.RateLimitNotice
+import de.steppicrew.healthconnectview.ui.components.recentlyRateLimited
 import de.steppicrew.healthconnectview.ui.components.OnResume
 
 /**
@@ -415,7 +417,17 @@ fun DashboardScreen(
                         onMetrics = { drag.metrics = it },
                         // Scrolling with the tiles, so it never stands between someone and
                         // them. Not while arranging.
-                        header = { if (!editing) WhatsNewCard() },
+                        // The quota notice only where tiles failed: a refusal on another screen a
+                        // few minutes ago says nothing about tiles that read fine.
+                        header = {
+                            if (!editing) {
+                                val limited = recentlyRateLimited() && state.tiles.any { it.failed }
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (limited) RateLimitNotice()
+                                    WhatsNewCard()
+                                }
+                            }
+                        },
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(padding)

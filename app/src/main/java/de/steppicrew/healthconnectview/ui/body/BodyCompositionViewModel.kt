@@ -125,7 +125,7 @@ class BodyCompositionViewModel(application: Application) : AndroidViewModel(appl
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UiState.Error(e.message ?: e.javaClass.simpleName)
+                UiState.Error.of(e)
             }
         }
     }

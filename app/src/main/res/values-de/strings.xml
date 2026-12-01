@@ -493,6 +493,8 @@
     <string name="detail_empty_body">Der Zugriff ist freigegeben, aber im gewählten Zeitraum wurden keine Daten dieses Typs geschrieben. Versuchen Sie einen längeren Zeitraum.</string>
     <string name="detail_latest_value">Zuletzt aufgezeichnet am %1$s</string>
     <string name="detail_error_title">Daten konnten nicht gelesen werden</string>
+    <string name="rate_limit_title">Health Connect pausiert Anfragen</string>
+    <string name="rate_limit_body">Diese App hat Health Connect in kurzer Zeit zu oft nach Daten gefragt, deshalb lehnt Health Connect weitere Anfragen eine Weile ab. Ihre Daten sind davon nicht betroffen. Versuchen Sie es in ein paar Minuten erneut.</string>
     <string name="detail_written_by">Geschrieben von %1$s</string>
     <string name="source_phone_sensors">Dieses Telefon</string>
     <string name="session_sleep">Schlaf</string>

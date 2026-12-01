@@ -486,6 +486,8 @@
     <string name="detail_empty_body">アクセスは許可されていますが、選択した期間にこのタイプのデータは書き込まれていません。期間を長くしてみてください。</string>
     <string name="detail_latest_value">最後の記録：%1$s</string>
     <string name="detail_error_title">データを読み取れませんでした</string>
+    <string name="rate_limit_title">ヘルスコネクトがリクエストを一時停止しています</string>
+    <string name="rate_limit_body">このアプリが短時間にヘルスコネクトへデータを何度も要求したため、ヘルスコネクトはしばらくの間、新しいリクエストを受け付けていません。データには影響ありません。数分後にもう一度お試しください。</string>
     <string name="detail_written_by">書き込み元: %1$s</string>
     <string name="source_phone_sensors">このスマートフォン</string>
     <string name="session_sleep">睡眠</string>

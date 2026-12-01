@@ -527,7 +527,7 @@ class TileDetailViewModel(
                 throw e
             } catch (e: Exception) {
                 // Not "not allowed": that screen asks the user to grant what they may well have.
-                _state.update { UiState.Error(e.message ?: "Could not read data") }
+                _state.update { UiState.Error.of(e) }
                 return@run
             }
             if (spec.permission !in granted) {
@@ -596,7 +596,7 @@ class TileDetailViewModel(
                     }
                 },
                 onFailure = { error ->
-                    _state.update { UiState.Error(error.message ?: "Could not read data") }
+                    _state.update { UiState.Error.of(error) }
                 },
             )
         }

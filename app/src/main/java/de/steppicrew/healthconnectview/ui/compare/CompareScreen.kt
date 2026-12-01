@@ -39,6 +39,7 @@ import de.steppicrew.healthconnectview.ui.UiState
 import de.steppicrew.healthconnectview.ui.components.ChartSeries
 import de.steppicrew.healthconnectview.ui.components.InfoGroup
 import de.steppicrew.healthconnectview.ui.components.LoadingView
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.MultiLineChart
 import de.steppicrew.healthconnectview.ui.components.OnResume
@@ -124,11 +125,7 @@ fun CompareScreen(
                     actionLabel = stringResource(R.string.history_grant).takeIf { historyNeeded },
                     onAction = onOpenPermissions.takeIf { historyNeeded },
                 )
-                is UiState.Error -> MessageView(
-                    icon = Icons.Default.Warning,
-                    title = stringResource(R.string.detail_error_title),
-                    body = current.message,
-                )
+                is UiState.Error -> ErrorView(current, icon = Icons.Default.Warning)
                 is UiState.Data -> CompositionLocalProvider(LocalClockZone provides current.value.first.zone) {
                     Charts(current.value, windowLabel(span, 0, end), historyNeeded, onOpenPermissions)
                 }

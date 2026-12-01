@@ -168,7 +168,7 @@ class WorkoutsViewModel(application: Application) : AndroidViewModel(application
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UiState.Error(e.message ?: e.javaClass.simpleName)
+                UiState.Error.of(e)
             }
             // A kind the route opened on has its course read as soon as there is a list.
             trend(_family.value)

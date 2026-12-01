@@ -102,7 +102,7 @@ class CycleViewModel(application: Application) : AndroidViewModel(application) {
             // A refused permission read is a failure, not "nothing granted".
             val granted = catching { repository.grantedPermissions() }.getOrElse { error ->
                 ensureActive()
-                _state.update { UiState.Error(error.message ?: "Could not read data") }
+                _state.update { UiState.Error.of(error) }
                 return@launch
             }
             // Periods and flow share READ_MENSTRUATION. Without it there is no day 1 to align
@@ -118,7 +118,7 @@ class CycleViewModel(application: Application) : AndroidViewModel(application) {
             _state.update {
                 result.fold(
                     onSuccess = { data -> if (data.cycles.isEmpty()) UiState.Empty else UiState.Data(data) },
-                    onFailure = { error -> UiState.Error(error.message ?: "Could not read data") },
+                    onFailure = { error -> UiState.Error.of(error) },
                 )
             }
         }

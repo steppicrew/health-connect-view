@@ -486,6 +486,8 @@
     <string name="detail_empty_body">액세스는 허용되었지만 선택한 기간에 이 유형의 데이터가 기록되지 않았습니다. 더 긴 기간을 선택해 보세요.</string>
     <string name="detail_latest_value">마지막 기록: %1$s</string>
     <string name="detail_error_title">데이터를 읽을 수 없습니다</string>
+    <string name="rate_limit_title">헬스 커넥트가 요청을 일시 중지했습니다</string>
+    <string name="rate_limit_body">이 앱이 짧은 시간에 헬스 커넥트에 데이터를 너무 자주 요청해서 헬스 커넥트가 한동안 새 요청을 거부하고 있습니다. 데이터에는 영향이 없습니다. 몇 분 후에 다시 시도해 주세요.</string>
     <string name="detail_written_by">기록한 앱: %1$s</string>
     <string name="source_phone_sensors">이 휴대전화</string>
     <string name="session_sleep">수면</string>

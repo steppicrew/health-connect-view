@@ -104,6 +104,7 @@ import androidx.compose.ui.graphics.Color
 import de.steppicrew.healthconnectview.ui.components.MultiLineChart
 import de.steppicrew.healthconnectview.ui.components.SeriesColors
 import de.steppicrew.healthconnectview.ui.components.LoadingView
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.ShowExportResults
 import de.steppicrew.healthconnectview.ui.components.chartTitle
@@ -189,12 +190,7 @@ fun SessionScreen(viewModel: SessionViewModel, onBack: () -> Unit) {
                     body = "",
                     modifier = inner,
                 )
-                is UiState.Error -> MessageView(
-                    icon = Icons.Default.Warning,
-                    title = stringResource(R.string.detail_error_title),
-                    body = current.message,
-                    modifier = inner,
-                )
+                is UiState.Error -> ErrorView(current, icon = Icons.Default.Warning, modifier = inner)
                 // Every clock time on the page where the workout happened: the header, the
                 // breaks, the charts' axes and the route's readout alike.
                 is UiState.Data -> CompositionLocalProvider(LocalClockZone provides current.value.session.startZone) {

@@ -54,6 +54,7 @@ import de.steppicrew.healthconnectview.health.familyOf
 import de.steppicrew.healthconnectview.registry.Formatting
 import de.steppicrew.healthconnectview.ui.UiState
 import de.steppicrew.healthconnectview.ui.components.LoadingView
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.OnResume
 import de.steppicrew.healthconnectview.ui.components.firstLineInset
@@ -112,12 +113,7 @@ fun WorkoutsScreen(
                 actionLabel = stringResource(R.string.history_grant).takeIf { !historyGranted },
                 onAction = onOpenPermissions.takeIf { !historyGranted },
             )
-            is UiState.Error -> MessageView(
-                icon = Icons.Default.Warning,
-                title = stringResource(R.string.detail_error_title),
-                body = current.message,
-                modifier = inner,
-            )
+            is UiState.Error -> ErrorView(current, icon = Icons.Default.Warning, modifier = inner)
             is UiState.Data -> WorkoutList(
                 sessions = current.value,
                 family = family,

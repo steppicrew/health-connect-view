@@ -40,6 +40,7 @@ import de.steppicrew.healthconnectview.ui.components.ExpandableChart
 import de.steppicrew.healthconnectview.ui.components.InfoGroup
 import de.steppicrew.healthconnectview.ui.components.LineChart
 import de.steppicrew.healthconnectview.ui.components.LoadingView
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.OnResume
 import de.steppicrew.healthconnectview.ui.components.SpanSelector
@@ -111,11 +112,7 @@ fun BodyCompositionScreen(
                     actionLabel = stringResource(R.string.history_grant).takeIf { historyNeeded },
                     onAction = onOpenPermissions.takeIf { historyNeeded },
                 )
-                is UiState.Error -> MessageView(
-                    icon = Icons.Default.Warning,
-                    title = stringResource(R.string.detail_error_title),
-                    body = current.message,
-                )
+                is UiState.Error -> ErrorView(current, icon = Icons.Default.Warning)
                 is UiState.Data -> Parts(current.value, windowLabel(span, 0, end), historyNeeded, onOpenPermissions)
             }
         }

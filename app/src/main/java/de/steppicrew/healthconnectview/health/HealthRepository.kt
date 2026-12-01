@@ -49,6 +49,19 @@ class HealthRepository private constructor(
      */
     fun sharing(): HealthRepository = HealthRepository(context, SharedReads())
 
+    /**
+     * Every request to Health Connect, so that one place sees each of them: a refusal for
+     * the app's quota is noted in [RateLimit] for the screens to explain, and passed on.
+     */
+    private suspend fun <R> call(request: suspend HealthConnectClient.() -> R): R = try {
+        client.request()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        if (e.isRateLimited()) RateLimit.noteRefused()
+        throw e
+    }
+
     /** [read] through [sharedReads] where there is one; [V] is what [key]'s request returns. */
     private suspend fun <V> ask(answers: SharedReads.() -> SharedReads.Answers<V>, key: Any, read: suspend () -> V): V {
         val shared = sharedReads ?: return read()
@@ -70,7 +83,7 @@ class HealthRepository private constructor(
         for (attempt in 0 until PERMISSION_TRIES) {
             if (attempt > 0) delay(PERMISSION_RETRY_MS shl (attempt - 1))
             try {
-                return withContext(Dispatchers.IO) { client.permissionController.getGrantedPermissions() }
+                return withContext(Dispatchers.IO) { call { permissionController.getGrantedPermissions() } }
                     .also { lastGranted = it }
             } catch (e: CancellationException) {
                 throw e
@@ -82,7 +95,7 @@ class HealthRepository private constructor(
     }
 
     suspend fun revokeAll() = withContext(Dispatchers.IO) {
-        client.permissionController.revokeAllPermissions()
+        call { permissionController.revokeAllPermissions() }
     }
 
     /**
@@ -110,7 +123,7 @@ class HealthRepository private constructor(
         val collected = mutableListOf<T>()
         var pageToken: String? = null
         do {
-            val response = client.readRecords(
+            val response = call { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -121,7 +134,7 @@ class HealthRepository private constructor(
                     pageSize = minOf(PAGE_SIZE, maxRecords - collected.size),
                     pageToken = pageToken,
                 ),
-            )
+            ) }
             collected += response.records
             pageToken = response.pageToken
         } while (pageToken != null && collected.size < maxRecords)
@@ -174,7 +187,7 @@ class HealthRepository private constructor(
         var stride = 1
         var pageToken: String? = null
         do {
-            val response = client.readRecords(
+            val response = call { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -183,7 +196,7 @@ class HealthRepository private constructor(
                     pageSize = PAGE_SIZE,
                     pageToken = pageToken,
                 ),
-            )
+            ) }
             response.records.forEach { record ->
                 if (seen % stride == 0) kept.addLast(record)
                 seen++
@@ -217,7 +230,7 @@ class HealthRepository private constructor(
     ) = withContext(Dispatchers.IO) {
         var pageToken: String? = null
         do {
-            val response = client.readRecords(
+            val response = call { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -226,7 +239,7 @@ class HealthRepository private constructor(
                     pageSize = PAGE_SIZE,
                     pageToken = pageToken,
                 ),
-            )
+            ) }
             onPage(response.records)
             progress?.afterPage(range, response.records)
             pageToken = response.pageToken
@@ -255,14 +268,18 @@ class HealthRepository private constructor(
         aggregateRange: TimeRangeFilter?,
         metric: AggregateMetric<*>?,
     ): Boolean = withContext(Dispatchers.IO) {
-        val hasRecords = client.readRecords(
+        val hasRecords = call { readRecords(
             ReadRecordsRequest(recordType = type, timeRangeFilter = range, pageSize = 1),
-        ).records.isNotEmpty()
+        ) }.records.isNotEmpty()
 
         if (hasRecords || metric == null || aggregateRange == null) {
             hasRecords
         } else {
-            catching { client.aggregate(AggregateRequest(setOf(metric), aggregateRange)) }
+            // A type Health Connect cannot aggregate here throws, and has nothing to show. A
+            // refusal for the quota is no such answer: read as "false", it labelled the type
+            // "No data recorded" for someone whose data was there (01.12.2026).
+            catching { call { aggregate(AggregateRequest(setOf(metric), aggregateRange)) } }
+                .onFailure { if (it.isRateLimited()) throw it }
                 .map { it.contains(metric) }
                 .getOrDefault(false)
         }
@@ -304,7 +321,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
         origins: Set<DataOrigin>,
     ): Map<AggregateMetric<*>, Double> = withContext(Dispatchers.IO) {
-        val result = client.aggregate(AggregateRequest(metrics, range, origins))
+        val result = call { aggregate(AggregateRequest(metrics, range, origins)) }
         metrics.mapNotNull { metric ->
             result[metric]?.let { numericAggregate(it, metric) }?.let { metric to it }
         }.toMap()
@@ -334,21 +351,21 @@ class HealthRepository private constructor(
             val end = range.localEndTime
             val pieces = if (start != null && end != null) aggregationPieces(start, end, bucket) else null
             if (pieces == null) {
-                client.aggregateGroupByPeriod(
+                call { aggregateGroupByPeriod(
                     AggregateGroupByPeriodRequest(setOf(metric) + also, range, bucket, origins),
-                )
+                ) }
             } else {
                 // One after another: Health Connect answers them one at a time anyway, and
                 // between two pieces another tile's call gets its turn.
                 pieces.flatMap { piece ->
-                    client.aggregateGroupByPeriod(
+                    call { aggregateGroupByPeriod(
                         AggregateGroupByPeriodRequest(
                             metrics = setOf(metric) + also,
                             timeRangeFilter = TimeRangeFilter.between(piece.from, piece.to),
                             timeRangeSlicer = bucket,
                             dataOriginFilter = origins,
                         ),
-                    ).filter { it.startTime >= piece.keepFrom }
+                    ) }.filter { it.startTime >= piece.keepFrom }
                 }
             }
         }
@@ -371,14 +388,14 @@ class HealthRepository private constructor(
         origins: Set<DataOrigin> = emptySet(),
     ): List<AggregationResultGroupedByDuration> = ask({ durations }, listOf("durations", metric, range, bucket, origins)) {
         withContext(Dispatchers.IO) {
-            client.aggregateGroupByDuration(
+            call { aggregateGroupByDuration(
                 AggregateGroupByDurationRequest(
                     metrics = setOf(metric),
                     timeRangeFilter = range,
                     timeRangeSlicer = bucket,
                     dataOriginFilter = origins,
                 ),
-            )
+            ) }
         }
     }
 
@@ -388,7 +405,7 @@ class HealthRepository private constructor(
      * without it -- then the system's per-session dialog can grant this one.
      */
     suspend fun routeOf(recordId: String): ExerciseRouteResult = withContext(Dispatchers.IO) {
-        client.readRecord(ExerciseSessionRecord::class, recordId).record.exerciseRouteResult
+        call { readRecord(ExerciseSessionRecord::class, recordId) }.record.exerciseRouteResult
     }
 
     /** The oldest record in [range], or null: one ascending page of one. */
@@ -407,7 +424,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
         origins: Set<DataOrigin>,
     ): T? = withContext(Dispatchers.IO) {
-        client.readRecords(
+        call { readRecords(
             ReadRecordsRequest(
                 recordType = type,
                 timeRangeFilter = range,
@@ -415,12 +432,12 @@ class HealthRepository private constructor(
                 ascendingOrder = true,
                 pageSize = 1,
             ),
-        ).records.firstOrNull()
+        ) }.records.firstOrNull()
     }
 
     /** One record by its id; throws where it is gone or not readable. */
     suspend fun <T : Record> readOne(type: KClass<T>, id: String): T = withContext(Dispatchers.IO) {
-        client.readRecord(type, id).record
+        call { readRecord(type, id) }.record
     }
 
     /** Which apps contributed to a range, so a total can be explained to the user. */
@@ -429,7 +446,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
     ): Set<String> = ask({ apps }, listOf("apps", metric, range)) {
         withContext(Dispatchers.IO) {
-            client.aggregate(AggregateRequest(setOf(metric), range))
+            call { aggregate(AggregateRequest(setOf(metric), range)) }
                 .dataOrigins
                 .map { it.packageName }
                 .toSet()

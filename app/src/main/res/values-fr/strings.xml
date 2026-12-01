@@ -512,6 +512,8 @@
     <string name="detail_empty_body">L’accès est autorisé, mais aucune donnée de ce type n’a été écrite sur la période choisie. Essayez une période plus longue.</string>
     <string name="detail_latest_value">Dernier enregistrement le %1$s</string>
     <string name="detail_error_title">Impossible de lire les données</string>
+    <string name="rate_limit_title">Santé Connect suspend les demandes</string>
+    <string name="rate_limit_body">Cette application a demandé des données à Santé Connect trop souvent en peu de temps : Santé Connect refuse donc les nouvelles demandes pendant un moment. Vos données ne sont pas concernées. Réessayez dans quelques minutes.</string>
     <string name="detail_written_by">Écrit par %1$s</string>
     <string name="source_phone_sensors">Ce téléphone</string>
     <string name="session_sleep">Sommeil</string>

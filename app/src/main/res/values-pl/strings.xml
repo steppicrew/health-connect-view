@@ -525,6 +525,8 @@
     <string name="detail_empty_body">Dostęp jest dozwolony, ale w wybranym okresie nie zapisano danych tego typu. Spróbuj dłuższego okresu.</string>
     <string name="detail_latest_value">Ostatni zapis: %1$s</string>
     <string name="detail_error_title">Nie udało się odczytać danych</string>
+    <string name="rate_limit_title">Health Connect wstrzymuje zapytania</string>
+    <string name="rate_limit_body">Ta aplikacja w krótkim czasie zbyt często pytała Health Connect o dane, dlatego Health Connect przez chwilę odrzuca kolejne zapytania. Twoje dane nie są zagrożone. Spróbuj ponownie za kilka minut.</string>
     <string name="detail_written_by">Zapisane przez: %1$s</string>
     <string name="source_phone_sensors">Ten telefon</string>
     <string name="session_sleep">Sen</string>

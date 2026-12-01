@@ -135,7 +135,7 @@ class CompareViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UiState.Error(e.message ?: e.javaClass.simpleName)
+                UiState.Error.of(e)
             }
         }
     }

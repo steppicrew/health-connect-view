@@ -75,6 +75,7 @@ import de.steppicrew.healthconnectview.ui.components.ExpandableChart
 import de.steppicrew.healthconnectview.ui.components.ExportAction
 import de.steppicrew.healthconnectview.ui.components.LineChart
 import de.steppicrew.healthconnectview.ui.components.LoadingView
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.OnResume
 import de.steppicrew.healthconnectview.ui.components.RefreshBox
@@ -288,11 +289,7 @@ fun TileDetailScreen(
                             }
                         }
     
-                        is UiState.Error -> MessageView(
-                            icon = Icons.Default.ErrorOutline,
-                            title = stringResource(R.string.detail_error_title),
-                            body = current.message,
-                        )
+                        is UiState.Error -> ErrorView(current, icon = Icons.Default.ErrorOutline)
     
                         is UiState.Data -> CompositionLocalProvider(LocalClockZone provides current.value.zone) { SpanContent(
                             listState = listState,

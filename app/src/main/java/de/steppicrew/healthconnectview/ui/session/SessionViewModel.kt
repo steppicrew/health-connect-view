@@ -130,7 +130,7 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: Exception) {
                 // A retry on the next load, not a remembered failure.
                 loaded = null
-                UiState.Error(e.message ?: e.javaClass.simpleName)
+                UiState.Error.of(e)
             }
             val zones = observedZones((_state.value as? UiState.Data)?.value) ?: return@launch
             // Onto whatever is on screen by now, which a granted route may have changed.

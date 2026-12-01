@@ -51,6 +51,7 @@ import de.steppicrew.healthconnectview.health.Span
 import de.steppicrew.healthconnectview.ui.UiState
 import de.steppicrew.healthconnectview.ui.components.LoadingView
 import de.steppicrew.healthconnectview.ui.components.OnResume
+import de.steppicrew.healthconnectview.ui.components.ErrorView
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.WindowStepper
 import de.steppicrew.healthconnectview.ui.components.swipeToStep
@@ -124,11 +125,7 @@ fun CycleScreen(
                     title = stringResource(R.string.detail_empty_title),
                     body = stringResource(R.string.cycle_empty_body),
                 )
-                is UiState.Error -> MessageView(
-                    icon = Icons.Default.Warning,
-                    title = stringResource(R.string.detail_error_title),
-                    body = current.message,
-                )
+                is UiState.Error -> ErrorView(current, icon = Icons.Default.Warning)
                 is UiState.Data -> CycleContent(current.value)
             }
         }
