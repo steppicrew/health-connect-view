@@ -50,6 +50,7 @@ import de.steppicrew.healthconnectview.registry.RecordRegistry
 import de.steppicrew.healthconnectview.registry.RecordTypeSpec
 import de.steppicrew.healthconnectview.registry.TileSpec
 import de.steppicrew.healthconnectview.ui.UiState
+import de.steppicrew.healthconnectview.ui.retryOnResume
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -153,6 +154,10 @@ class TileDetailViewModel(
      * otherwise stay cut until the next swipe.
      */
     fun onResume() {
+        if (_state.value.retryOnResume) {
+            reload()
+            return
+        }
         if (!historyKnown) return
         viewModelScope.launch {
             val granted = catching { repository.grantedPermissions() }.getOrNull() ?: return@launch

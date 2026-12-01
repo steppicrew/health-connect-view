@@ -1,6 +1,7 @@
 package de.steppicrew.healthconnectview
 
 import de.steppicrew.healthconnectview.health.RateLimit
+import de.steppicrew.healthconnectview.health.isBackgroundRefusal
 import de.steppicrew.healthconnectview.health.isRateLimited
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -34,5 +35,18 @@ class RateLimitTest {
         assertTrue(RateLimit.recentlyRefused(at, now = at + 14 * 60_000))
         assertFalse(RateLimit.recentlyRefused(at, now = at + 16 * 60_000))
         assertFalse(RateLimit.recentlyRefused(null, now = at))
+    }
+
+    /** As a user's screenshot showed it after leaving the app mid-load, 30.11.2026. */
+    @Test
+    fun `a refusal for being in the background is recognised and is not a quota refusal`() {
+        val background = IllegalStateException(
+            "android.health.connect.HealthConnectException: java.lang.SecurityException: " +
+                "de.steppicrew.healthconnectviewmust be in foreground to call aggregate method: " +
+                "uid 10013 does not have android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND.",
+        )
+        assertTrue(background.isBackgroundRefusal())
+        assertFalse(background.isRateLimited())
+        assertFalse(IllegalStateException(android13).isBackgroundRefusal())
     }
 }

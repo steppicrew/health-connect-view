@@ -105,6 +105,7 @@ import de.steppicrew.healthconnectview.ui.components.MultiLineChart
 import de.steppicrew.healthconnectview.ui.components.SeriesColors
 import de.steppicrew.healthconnectview.ui.components.LoadingView
 import de.steppicrew.healthconnectview.ui.components.ErrorView
+import de.steppicrew.healthconnectview.ui.components.OnResume
 import de.steppicrew.healthconnectview.ui.components.MessageView
 import de.steppicrew.healthconnectview.ui.components.ShowExportResults
 import de.steppicrew.healthconnectview.ui.components.chartTitle
@@ -137,6 +138,7 @@ import de.steppicrew.healthconnectview.registry.KMH_PER_MS
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionScreen(viewModel: SessionViewModel, onBack: () -> Unit) {
+    OnResume { viewModel.onResume() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }

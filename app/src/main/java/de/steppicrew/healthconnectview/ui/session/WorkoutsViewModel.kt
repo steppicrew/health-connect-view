@@ -19,6 +19,7 @@ import de.steppicrew.healthconnectview.health.WorkoutFamily
 import de.steppicrew.healthconnectview.health.sessionsIn
 import de.steppicrew.healthconnectview.registry.RecordRegistry
 import de.steppicrew.healthconnectview.ui.UiState
+import de.steppicrew.healthconnectview.ui.retryOnResume
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -140,6 +141,10 @@ class WorkoutsViewModel(application: Application) : AndroidViewModel(application
     /** Back from the permission screen with older data allowed, the year is read again. */
     fun onResume() {
         if (!started || _state.value is UiState.Loading) return
+        if (_state.value.retryOnResume) {
+            load()
+            return
+        }
         viewModelScope.launch {
             val granted = catching { repository.grantedPermissions() }.getOrNull() ?: return@launch
             if ((RecordRegistry.HISTORY_PERMISSION in granted) != _historyGranted.value) load()

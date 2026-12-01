@@ -39,6 +39,7 @@ import de.steppicrew.healthconnectview.health.toPoints
 import de.steppicrew.healthconnectview.registry.Point
 import de.steppicrew.healthconnectview.registry.ValueZones
 import de.steppicrew.healthconnectview.ui.UiState
+import de.steppicrew.healthconnectview.ui.retryOnResume
 import de.steppicrew.healthconnectview.ui.dashboard.heartRateSpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -117,7 +118,17 @@ class SessionViewModel(application: Application) : AndroidViewModel(application)
     private var loaded: Pair<Session.Kind, String>? = null
     private var loadJob: Job? = null
 
+    /** The session last asked for, kept through a failure so a resume can read it again. */
+    private var requested: Pair<Session.Kind, String>? = null
+
+    /** Reads again where the last read was refused for being in the background. */
+    fun onResume() {
+        val (kind, id) = requested ?: return
+        if (_state.value.retryOnResume) load(kind, id)
+    }
+
     fun load(kind: Session.Kind, id: String) {
+        requested = kind to id
         if (loaded == kind to id) return
         loaded = kind to id
         loadJob?.cancel()

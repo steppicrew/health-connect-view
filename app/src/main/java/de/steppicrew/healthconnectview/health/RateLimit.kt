@@ -59,5 +59,20 @@ private fun platformRateLimited(e: Throwable): Boolean =
         e is HealthConnectException &&
         e.errorCode == HealthConnectException.ERROR_RATE_LIMIT_EXCEEDED
 
+/**
+ * Whether this is Health Connect refusing a request because the app had left the foreground.
+ *
+ * Without READ_HEALTH_DATA_IN_BACKGROUND it answers only while the app is on screen: an
+ * aggregate then throws "must be in foreground to call aggregate method", a read
+ * "Caller does not have permission ... from other applications". Leaving the app while a year
+ * loaded left that message on the screen after coming back, until the period was loaded by
+ * hand (a user's screenshot, 30.11.2026). Nothing is wrong once the app is back in front, so
+ * the screen reads again instead.
+ */
+fun Throwable.isBackgroundRefusal(): Boolean = generateSequence(this) { it.cause }.take(MAX_CAUSES).any { e ->
+    e.message.orEmpty().let { message -> BACKGROUND_WORDS.any { message.contains(it, ignoreCase = true) } }
+}
+
+private val BACKGROUND_WORDS = listOf("must be in foreground", "READ_HEALTH_DATA_IN_BACKGROUND", "from other applications")
 private val RATE_LIMIT_WORDS = listOf("rate limit", "quota")
 private const val MAX_CAUSES = 8
