@@ -38,6 +38,7 @@ import de.steppicrew.healthconnectview.health.Availability
 import de.steppicrew.healthconnectview.health.CYCLE_TILE_DAYS
 import de.steppicrew.healthconnectview.health.CycleDay
 import de.steppicrew.healthconnectview.health.CycleRecords
+import de.steppicrew.healthconnectview.health.CallTally
 import de.steppicrew.healthconnectview.health.HealthRepository
 import de.steppicrew.healthconnectview.health.ReadPolicy
 import de.steppicrew.healthconnectview.health.cycleNow
@@ -83,6 +84,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.withPermit
 import java.time.Instant
 import java.time.LocalDate
@@ -192,7 +194,7 @@ class DashboardViewModel(
                 glucose == other.glucose &&
                 fewerReads == other.fewerReads &&
                 granted == other.granted &&
-                now - loadedAt < CACHE_TTL_MS
+                now - loadedAt < if (fewerReads) FEWER_READS_TTL_MS else CACHE_TTL_MS
     }
 
     init {
@@ -522,6 +524,7 @@ class DashboardViewModel(
         } finally {
             // Counts only: how much one load asks twice is worth measuring from adb.
             shared.sharedReads?.let { Log.i(TAG, "reads: ${it.issued} sent, ${it.shared} shared, ${it.calls} calls, ${HealthRepository.callsSent.get()} since start") }
+            if (CallTally.ACTIVE) Log.i(TAG, "callers: ${CallTally.drain()}")
             // Unless a newer load has taken over: its reads must stay shared.
             if (repository === shared) repository = base
         }
@@ -659,7 +662,7 @@ class DashboardViewModel(
             // gate, not the tiles': sharing theirs, the weeks read after each figure queued behind
             // all 37 tiles and came 15 s late, breathing's month later still (11.11.2026). A type
             // that also has a tile of its own is still read once, since the reads are shared.
-            launch { loadOverview(granted, date, Semaphore(OVERVIEW_CONCURRENT_READS), started) }
+            launch(CallTally.Part("overview")) { loadOverview(granted, date, Semaphore(OVERVIEW_CONCURRENT_READS), started) }
             val loaded = coroutineScope {
                 placeholders.mapIndexed { index, placeholder ->
                     async {
@@ -668,7 +671,9 @@ class DashboardViewModel(
                         } else {
                             gate.withPermit {
                                 val tileStarted = System.currentTimeMillis()
-                                load(placeholder, date, RecordRegistry.HISTORY_PERMISSION in granted).also {
+                                withContext(CallTally.Part("tile ${placeholder.tile.typeName}")) {
+                                    load(placeholder, date, RecordRegistry.HISTORY_PERMISSION in granted)
+                                }.also {
                                     val now = System.currentTimeMillis()
                                     // Times only: which tile waited and which one read slowly.
                                     Log.i(TAG, "tile $index ${placeholder.tile.typeName} waited ${tileStarted - started} took ${now - tileStarted} done ${now - started} ms failed=${it.failed}")
@@ -744,7 +749,9 @@ class DashboardViewModel(
             // week, whatever day the dashboard shows -- the tile says "this week".
             val insights = _state.value.insights
             if (insights != null && !insights.locked) {
-                val read = readInsights(repository, sourceStore, insightTypes(granted), LocalDate.now(), gate)
+                val read = withContext(CallTally.Part("insights")) {
+                    readInsights(repository, sourceStore, insightTypes(granted), LocalDate.now(), gate)
+                }
                 currentCoroutineContext().ensureActive()
                 _state.update { state ->
                     state.insights?.takeIf { it.tile.id == insights.tile.id }
@@ -759,7 +766,9 @@ class DashboardViewModel(
             // tile above, about 1.5 s, waited behind it while this came before it.
             val active = _state.value.active
             if (active != null && !active.locked) {
-                val read = readActive(repository, sourceStore, settingsStore, granted, date.minusDays(ACTIVE_DAYS - 1L), date)
+                val read = withContext(CallTally.Part("active")) {
+                    readActive(repository, sourceStore, settingsStore, granted, date.minusDays(ACTIVE_DAYS - 1L), date)
+                }
                 currentCoroutineContext().ensureActive()
                 _state.update { state ->
                     state.active?.takeIf { it.tile.id == active.tile.id }?.let { state.copy(active = it.copy(read = read)) } ?: state
@@ -1312,7 +1321,7 @@ class DashboardViewModel(
     private suspend fun loadTrends(tiles: List<TileData>, date: LocalDate, gate: Semaphore): List<TileData> =
         coroutineScope {
             tiles.map { data ->
-                async {
+                async(CallTally.Part("trend ${data.tile.typeName}")) {
                     // The arrow compares a day with the weeks before it, so it says nothing
                     // about a tile showing a week or a year; nor does a streak.
                     if (!data.granted || data.shownSpan != Span.DAY) return@async data
@@ -1433,6 +1442,13 @@ class DashboardViewModel(
          * wondering why it has not. Anything the values depend on invalidates them regardless.
          */
         const val CACHE_TTL_MS = 30_000L
+
+        /**
+         * With "fewer requests": each return within 30 s cost a full reload, about 260 calls on
+         * the owner's dashboard of 37 tiles (01.12.2026), against a quota of 2,000 in 15
+         * minutes. Pulling the page down still reads at once.
+         */
+        const val FEWER_READS_TTL_MS = 5 * 60_000L
 
         /** How far back a carried reading may come from. */
         const val CARRY_DAYS = 365L

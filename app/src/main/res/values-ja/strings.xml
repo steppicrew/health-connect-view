@@ -491,7 +491,7 @@
     <string name="settings_keep_days">以前の日をメモリに保持</string>
     <string name="settings_keep_days_body">アプリを開いている間、過去の日の日別合計をメモリに保持します。画面を切り替えてもヘルスコネクトへの問い合わせが少なくなります。デバイスには保存されず、アプリを離れると破棄されます。</string>
     <string name="settings_fewer_reads">ヘルスコネクトへのリクエストを減らす</string>
-    <string name="settings_fewer_reads_body">ダッシュボードで連続記録と自動調整の目標を表示しません。どちらも最大 1 年分のデータを読み取ります。リングは固定の目標を使います。</string>
+    <string name="settings_fewer_reads_body">ダッシュボードは戻ってから 5 分経つまで再読み込みしません（すぐに読み込むには下に引きます）。連続記録と自動調整の目標も表示しません。リングは固定の目標を使います。</string>
     <string name="rate_limit_settings_hint">問い合わせを減らすには、設定で「%1$s」または「%2$s」をオンにしてください。</string>
     <string name="detail_written_by">書き込み元: %1$s</string>
     <string name="source_phone_sensors">このスマートフォン</string>

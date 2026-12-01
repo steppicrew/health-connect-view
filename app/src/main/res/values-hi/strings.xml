@@ -504,7 +504,7 @@
     <string name="settings_keep_days">पिछले दिनों को मेमोरी में रखें</string>
     <string name="settings_keep_days_body">ऐप खुला रहने तक पिछले दिनों के दैनिक योग मेमोरी में रहते हैं, इसलिए स्क्रीन बदलने पर Health Connect से कम बार पूछा जाता है। डिवाइस पर कभी सेव नहीं होते; ऐप छोड़ने पर हटा दिए जाते हैं।</string>
     <string name="settings_fewer_reads">Health Connect से कम अनुरोध</string>
-    <string name="settings_fewer_reads_body">डैशबोर्ड सिलसिले और अनुकूली लक्ष्य नहीं दिखाता, जिनमें से हर एक एक साल तक का डेटा पढ़ता है। रिंग अपना तय लक्ष्य रखती हैं।</string>
+    <string name="settings_fewer_reads_body">लौटने पर डैशबोर्ड 5 मिनट बाद ही दोबारा पढ़ता है (तुरंत पढ़ने के लिए नीचे खींचें) और सिलसिले व अनुकूली लक्ष्य नहीं दिखाता; रिंग अपना तय लक्ष्य रखती हैं।</string>
     <string name="rate_limit_settings_hint">कम बार पूछने के लिए सेटिंग में “%1$s” या “%2$s” चालू करें।</string>
     <string name="detail_written_by">%1$s ने लिखा</string>
     <string name="source_phone_sensors">यह फ़ोन</string>

@@ -498,7 +498,7 @@
     <string name="settings_keep_days">Frühere Tage im Arbeitsspeicher behalten</string>
     <string name="settings_keep_days_body">Die Tageswerte vergangener Tage bleiben im Arbeitsspeicher, solange die App geöffnet ist. So fragt der Wechsel zwischen Ansichten Health Connect seltener. Nie auf dem Gerät gespeichert; beim Verlassen der App verworfen.</string>
     <string name="settings_fewer_reads">Weniger Anfragen an Health Connect</string>
-    <string name="settings_fewer_reads_body">Das Dashboard verzichtet auf Serien und adaptive Ziele, die jeweils bis zu ein Jahr an Daten lesen. Ringe behalten ihr festes Ziel.</string>
+    <string name="settings_fewer_reads_body">Das Dashboard liest bei der Rückkehr erst nach 5 Minuten neu (zum sofortigen Neuladen nach unten ziehen) und verzichtet auf Serien und adaptive Ziele; Ringe behalten ihr festes Ziel.</string>
     <string name="rate_limit_settings_hint">Damit seltener gefragt wird, schalten Sie in den Einstellungen „%1$s“ oder „%2$s“ ein.</string>
     <string name="detail_written_by">Geschrieben von %1$s</string>
     <string name="source_phone_sensors">Dieses Telefon</string>

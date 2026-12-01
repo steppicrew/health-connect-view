@@ -197,11 +197,13 @@ val verifyNoDebugBackdoor by tasks.registering {
             .filter { it.name.endsWith(".class") }
             .filter { file ->
                 val bytes = file.readText(Charsets.ISO_8859_1)
-                "EXTRA_ROUTE" in bytes || ("getStringExtra" in bytes && "route" in bytes)
+                "EXTRA_ROUTE" in bytes || ("getStringExtra" in bytes && "route" in bytes) ||
+                    // The debug call tally, which keeps names of screen parts: its log label.
+                    (file.name.startsWith("CallTally") && "parts: " in bytes)
             }
             .toList()
         check(offenders.isEmpty()) {
-            "Debug navigation backdoor compiled into release: $offenders"
+            "Debug navigation backdoor or call tally compiled into release: $offenders"
         }
 
         val debugOnly = dir.walkTopDown()

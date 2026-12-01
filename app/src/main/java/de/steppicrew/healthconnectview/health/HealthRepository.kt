@@ -16,6 +16,7 @@ import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.time.Duration
@@ -55,9 +56,10 @@ class HealthRepository private constructor(
      * Every request to Health Connect, so that one place sees each of them: a refusal for
      * the app's quota is noted in [RateLimit] for the screens to explain, and passed on.
      */
-    private suspend fun <R> call(request: suspend HealthConnectClient.() -> R): R = try {
+    private suspend fun <R> call(kind: String = "other", request: suspend HealthConnectClient.() -> R): R = try {
         sharedReads?.noteCall()
         callsSent.incrementAndGet()
+        CallTally.note(currentCoroutineContext(), kind)
         client.request()
     } catch (e: CancellationException) {
         throw e
@@ -83,15 +85,21 @@ class HealthRepository private constructor(
      * answer, so the last real one stands in; with none yet, this throws.
      */
     suspend fun grantedPermissions(): Set<String> {
+        // One answer for every part of a load that asks within a moment: a dashboard load
+        // asked eleven times (01.12.2026), each a call against the quota. Far too short for a
+        // change in the system settings to be missed.
+        val recent = lastGranted
+        if (recent != null && System.currentTimeMillis() - lastGrantedAt < PERMISSION_SHARE_MS) return recent
         var failure: Exception? = null
         for (attempt in 0 until PERMISSION_TRIES) {
             if (attempt > 0) delay(PERMISSION_RETRY_MS shl (attempt - 1))
             try {
-                return withContext(Dispatchers.IO) { call { permissionController.getGrantedPermissions() } }
+                return withContext(Dispatchers.IO) { call("grantedPermissions") { permissionController.getGrantedPermissions() } }
                     .also { granted ->
                         // Days kept under other permissions may hold what is no longer readable.
                         if (lastGranted != null && granted != lastGranted) PastDays.clear()
                         lastGranted = granted
+                        lastGrantedAt = System.currentTimeMillis()
                     }
             } catch (e: CancellationException) {
                 throw e
@@ -103,7 +111,7 @@ class HealthRepository private constructor(
     }
 
     suspend fun revokeAll() = withContext(Dispatchers.IO) {
-        call { permissionController.revokeAllPermissions() }
+        call("revokeAll") { permissionController.revokeAllPermissions() }
     }
 
     /**
@@ -131,7 +139,7 @@ class HealthRepository private constructor(
         val collected = mutableListOf<T>()
         var pageToken: String? = null
         do {
-            val response = call { readRecords(
+            val response = call("readNewest ${type.simpleName}") { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -195,7 +203,7 @@ class HealthRepository private constructor(
         var stride = 1
         var pageToken: String? = null
         do {
-            val response = call { readRecords(
+            val response = call("readThinned ${type.simpleName}") { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -238,7 +246,7 @@ class HealthRepository private constructor(
     ) = withContext(Dispatchers.IO) {
         var pageToken: String? = null
         do {
-            val response = call { readRecords(
+            val response = call("forEachPage ${type.simpleName}") { readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = range,
@@ -276,7 +284,7 @@ class HealthRepository private constructor(
         aggregateRange: TimeRangeFilter?,
         metric: AggregateMetric<*>?,
     ): Boolean = withContext(Dispatchers.IO) {
-        val hasRecords = call { readRecords(
+        val hasRecords = call("probe") { readRecords(
             ReadRecordsRequest(recordType = type, timeRangeFilter = range, pageSize = 1),
         ) }.records.isNotEmpty()
 
@@ -286,7 +294,7 @@ class HealthRepository private constructor(
             // A type Health Connect cannot aggregate here throws, and has nothing to show. A
             // refusal for the quota is no such answer: read as "false", it labelled the type
             // "No data recorded" for someone whose data was there (01.12.2026).
-            catching { call { aggregate(AggregateRequest(setOf(metric), aggregateRange)) } }
+            catching { call("probe") { aggregate(AggregateRequest(setOf(metric), aggregateRange)) } }
                 .onFailure { if (it.isRateLimited()) throw it }
                 .map { it.contains(metric) }
                 .getOrDefault(false)
@@ -329,7 +337,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
         origins: Set<DataOrigin>,
     ): Map<AggregateMetric<*>, Double> = withContext(Dispatchers.IO) {
-        val result = call { aggregate(AggregateRequest(metrics, range, origins)) }
+        val result = call("aggregate") { aggregate(AggregateRequest(metrics, range, origins)) }
         metrics.mapNotNull { metric ->
             result[metric]?.let { numericAggregate(it, metric) }?.let { metric to it }
         }.toMap()
@@ -379,12 +387,12 @@ class HealthRepository private constructor(
         val end = range.localEndTime
         val pieces = if (start != null && end != null) aggregationPieces(start, end, bucket) else null
         return if (pieces == null) {
-            call { aggregateGroupByPeriod(AggregateGroupByPeriodRequest(metrics, range, bucket, origins)) }
+            call("periods $bucket whole") { aggregateGroupByPeriod(AggregateGroupByPeriodRequest(metrics, range, bucket, origins)) }
         } else {
             // One after another: Health Connect answers them one at a time anyway, and
             // between two pieces another tile's call gets its turn.
             pieces.flatMap { piece ->
-                call {
+                call("periods $bucket piece") {
                     aggregateGroupByPeriod(
                         AggregateGroupByPeriodRequest(
                             metrics = metrics,
@@ -415,7 +423,7 @@ class HealthRepository private constructor(
         origins: Set<DataOrigin> = emptySet(),
     ): List<AggregationResultGroupedByDuration> = ask({ durations }, listOf("durations", metric, range, bucket, origins)) {
         withContext(Dispatchers.IO) {
-            call { aggregateGroupByDuration(
+            call("intradayTotals") { aggregateGroupByDuration(
                 AggregateGroupByDurationRequest(
                     metrics = setOf(metric),
                     timeRangeFilter = range,
@@ -432,7 +440,7 @@ class HealthRepository private constructor(
      * without it -- then the system's per-session dialog can grant this one.
      */
     suspend fun routeOf(recordId: String): ExerciseRouteResult = withContext(Dispatchers.IO) {
-        call { readRecord(ExerciseSessionRecord::class, recordId) }.record.exerciseRouteResult
+        call("routeOf") { readRecord(ExerciseSessionRecord::class, recordId) }.record.exerciseRouteResult
     }
 
     /** The oldest record in [range], or null: one ascending page of one. */
@@ -451,7 +459,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
         origins: Set<DataOrigin>,
     ): T? = withContext(Dispatchers.IO) {
-        call { readRecords(
+        call("readOldest ${type.simpleName}") { readRecords(
             ReadRecordsRequest(
                 recordType = type,
                 timeRangeFilter = range,
@@ -464,7 +472,7 @@ class HealthRepository private constructor(
 
     /** One record by its id; throws where it is gone or not readable. */
     suspend fun <T : Record> readOne(type: KClass<T>, id: String): T = withContext(Dispatchers.IO) {
-        call { readRecord(type, id) }.record
+        call("readOne") { readRecord(type, id) }.record
     }
 
     /** Which apps contributed to a range, so a total can be explained to the user. */
@@ -473,7 +481,7 @@ class HealthRepository private constructor(
         range: TimeRangeFilter,
     ): Set<String> = ask({ apps }, listOf("apps", metric, range)) {
         withContext(Dispatchers.IO) {
-            call { aggregate(AggregateRequest(setOf(metric), range)) }
+            call("contributingApps") { aggregate(AggregateRequest(setOf(metric), range)) }
                 .dataOrigins
                 .map { it.packageName }
                 .toSet()
@@ -487,6 +495,10 @@ class HealthRepository private constructor(
         /** The last permissions Health Connect reported, for when it refuses to say; not health data. */
         @Volatile
         private var lastGranted: Set<String>? = null
+
+        @Volatile
+        private var lastGrantedAt = 0L
+        private const val PERMISSION_SHARE_MS = 2_000L
         private const val PERMISSION_TRIES = 3
         private const val PERMISSION_RETRY_MS = 500L
 

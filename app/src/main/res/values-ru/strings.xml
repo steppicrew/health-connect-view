@@ -530,7 +530,7 @@
     <string name="settings_keep_days">Хранить прошлые дни в памяти</string>
     <string name="settings_keep_days_body">Дневные итоги прошедших дней остаются в памяти, пока приложение открыто, поэтому при переходе между экранами Health Connect опрашивается реже. Никогда не сохраняются на устройстве; удаляются, когда вы выходите из приложения.</string>
     <string name="settings_fewer_reads">Меньше запросов к Health Connect</string>
-    <string name="settings_fewer_reads_body">Панель не показывает серии и адаптивные цели, каждая из которых читает данные до года. Кольца сохраняют фиксированную цель.</string>
+    <string name="settings_fewer_reads_body">Панель перечитывает данные при возврате только через 5 минут (потяните вниз, чтобы обновить сразу) и не показывает серии и адаптивные цели; кольца сохраняют фиксированную цель.</string>
     <string name="rate_limit_settings_hint">Чтобы запросов было меньше, включите в настройках «%1$s» или «%2$s».</string>
     <string name="detail_written_by">Записано: %1$s</string>
     <string name="source_phone_sensors">Этот телефон</string>

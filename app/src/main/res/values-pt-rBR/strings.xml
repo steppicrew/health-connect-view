@@ -517,7 +517,7 @@
     <string name="settings_keep_days">Manter os dias anteriores na memória</string>
     <string name="settings_keep_days_body">Os totais dos dias passados ficam na memória enquanto o app está aberto, então trocar de tela consulta o Conexão Saúde com menos frequência. Nunca são salvos no dispositivo; são descartados quando você sai do app.</string>
     <string name="settings_fewer_reads">Menos solicitações ao Conexão Saúde</string>
-    <string name="settings_fewer_reads_body">O painel deixa de lado as sequências e as metas adaptativas: cada uma lê até um ano de dados. Os anéis mantêm a meta fixa.</string>
+    <string name="settings_fewer_reads_body">O painel lê os dados de novo ao voltar só depois de 5 minutos (puxe para baixo para ler na hora) e deixa de lado as sequências e as metas adaptativas; os anéis mantêm a meta fixa.</string>
     <string name="rate_limit_settings_hint">Para consultar com menos frequência, ative “%1$s” ou “%2$s” nas configurações.</string>
     <string name="detail_written_by">Gravado por %1$s</string>
     <string name="source_phone_sensors">Este smartphone</string>
