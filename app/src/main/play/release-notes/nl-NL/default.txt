@@ -1,1 +1,1 @@
-1.12.1 — Reisdagen en zomertijd: een dag waarop de klok verzette, zegt wanneer – tussen je laatste training of nacht op de oude tijd en de eerste op de nieuwe – en markeert dat stuk onder de grafiek; uren die twee dagen tonen, zijn grijs gemarkeerd.
+1.13.0 — Zuiniger met Health Connect: twee nieuwe instellingen onder Gegevens houden eerdere dagen in het geheugen en het dashboard 5 minuten vast. Pauzeert Health Connect verzoeken, dan meldt de app dat in plaats van geen gegevens te tonen, en een scherm dat je tijdens het laden verlaat, leest opnieuw bij terugkeer.

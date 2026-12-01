@@ -1,0 +1,1 @@
+1.13.0 — Oszczędniej dla Health Connect: dwa nowe ustawienia w sekcji Dane zachowują wcześniejsze dni w pamięci i zatrzymują pulpit na 5 minut. Gdy Health Connect wstrzymuje zapytania, aplikacja o tym informuje zamiast nie pokazywać danych, a ekran opuszczony w trakcie ładowania odczytuje dane po powrocie.

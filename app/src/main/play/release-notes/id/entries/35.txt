@@ -1,0 +1,1 @@
+1.13.0 — Lebih ringan bagi Health Connect: dua setelan baru di Data menyimpan hari sebelumnya di memori dan mempertahankan dasbor selama 5 menit. Jika Health Connect menjeda permintaan, aplikasi memberitahukannya alih-alih tidak menampilkan data, dan layar yang ditinggalkan saat memuat membaca ulang ketika Anda kembali.

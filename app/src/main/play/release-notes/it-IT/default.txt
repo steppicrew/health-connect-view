@@ -1,1 +1,1 @@
-1.12.1 — Giorni di viaggio e ora legale: un giorno in cui è cambiata l’ora dice quando – tra il tuo ultimo allenamento o notte con l’ora vecchia e il primo con quella nuova – e segna quel tratto sotto il grafico; le ore mostrate da due giorni sono segnate in grigio.
+1.13.0 — Più leggera con Connessione Salute: due nuove impostazioni in Dati mantengono in memoria i giorni precedenti e la dashboard per 5 minuti. Se Connessione Salute sospende le richieste, l’app lo dice invece di non mostrare dati, e una schermata lasciata durante il caricamento rilegge al ritorno.

@@ -1,1 +1,1 @@
-1.12.1 — Días de viaje y horario de verano: un día en que cambió el reloj indica cuándo – entre tu último entrenamiento o noche con la hora antigua y el primero con la nueva – y marca ese tramo bajo el gráfico; las horas que muestran dos días se marcan en gris.
+1.13.0 — Más suave con Health Connect: dos ajustes nuevos en Datos mantienen los días anteriores en memoria y el panel durante 5 minutos. Si Health Connect pausa las solicitudes, la aplicación lo indica en lugar de no mostrar datos, y una pantalla que dejas mientras carga vuelve a leer al regresar.

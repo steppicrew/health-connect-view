@@ -1,0 +1,1 @@
+1.13.0 — Gentler on Health Connect: two new settings under Data keep earlier days in memory and hold the dashboard for 5 minutes. When Health Connect pauses requests, the app says so instead of showing no data, and a screen left while loading reads again on return.
