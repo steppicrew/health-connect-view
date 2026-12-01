@@ -5,7 +5,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import de.steppicrew.healthconnectview.health.ClockChange
 import de.steppicrew.healthconnectview.health.clockChanges
+import de.steppicrew.healthconnectview.health.Stamp
 import de.steppicrew.healthconnectview.health.clockShifts
+import de.steppicrew.healthconnectview.health.settled
 import de.steppicrew.healthconnectview.health.zoneOfDay
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -127,5 +129,66 @@ class DayZoneTest {
         // A day the changes do not touch has none.
         val later = day.plusDays(2).atStartOfDay(berlin).toInstant()..day.plusDays(3).atStartOfDay(berlin).toInstant()
         assertTrue(clockShifts(moments, later).isEmpty())
+    }
+
+    /**
+     * A user's screenshot, 30.11.2026, at home in Germany: one night from a watch's app on
+     * +00:00 and from a sleep app on +01:00, ending at 05:07 GMT and 06:03 GMT+1.
+     */
+    private val utc = ZoneOffset.UTC
+    private val night = LocalDate.of(2026, 11, 30)
+    private fun on(date: LocalDate, hour: Int, minute: Int, offset: ZoneOffset) = date.atTime(hour, minute).atOffset(offset).toInstant()
+    private val twoClocks = listOf(
+        Stamp(on(night.minusDays(1), 21, 18, utc), utc, WATCH),
+        Stamp(on(night, 5, 7, utc), utc, WATCH),
+        Stamp(on(night.minusDays(1), 21, 50, germany), germany, SLEEP),
+        Stamp(on(night, 6, 3, germany), germany, SLEEP),
+    )
+
+    @Test
+    fun `two apps on two clocks for one night are not a change of clock`() {
+        val day = night.atStartOfDay(berlin).toInstant()..night.plusDays(1).atStartOfDay(berlin).toInstant()
+        // Read as one sequence, the clock went to GMT and back overnight -- the screenshot's two
+        // notes: GMT to GMT+1 between 21:18 GMT and 06:03 GMT+1, and back by 05:07 GMT.
+        val bug = clockShifts(twoClocks.map { it.time to it.offset }, day)
+        assertEquals(listOf(utc to germany, germany to utc), bug.map { it.from to it.to })
+        val kept = settled(twoClocks, berlin)
+        assertTrue(kept.all { it.second == germany })
+        assertTrue(clockShifts(kept, day).isEmpty())
+        assertEquals(berlin, zoneOfDay(night, kept, berlin))
+    }
+
+    @Test
+    fun `a journey both apps made keeps every stamp`() {
+        // Flying to Ecuador, 07.11.2026: both writers moved from +01:00 to -05:00.
+        val day = LocalDate.of(2026, 11, 7)
+        val stamps = listOf(
+            Stamp(on(day, 6, 0, germany), germany, WATCH),
+            Stamp(on(day, 6, 10, germany), germany, SLEEP),
+            Stamp(on(day, 20, 0, here), here, WATCH),
+            Stamp(on(day, 21, 0, here), here, SLEEP),
+        )
+        assertEquals(4, settled(stamps, berlin).size)
+        assertEquals(4, settled(stamps, ecuador).size)
+    }
+
+    @Test
+    fun `apps at different hours of a travel day are both kept`() {
+        val day = LocalDate.of(2026, 11, 7)
+        val stamps = listOf(
+            Stamp(on(day, 6, 0, germany), germany, SLEEP),
+            Stamp(on(day, 20, 0, here), here, WATCH),
+        )
+        assertEquals(2, settled(stamps, berlin).size)
+    }
+
+    @Test
+    fun `where neither clock is the phone's, nothing is set aside`() {
+        assertEquals(4, settled(twoClocks, ecuador).size)
+    }
+
+    private companion object {
+        const val WATCH = "com.example.watch"
+        const val SLEEP = "com.example.sleep"
     }
 }

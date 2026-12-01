@@ -2,6 +2,7 @@ package de.steppicrew.healthconnectview.health
 
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.time.TimeRangeFilter
@@ -55,28 +56,28 @@ suspend fun HealthRepository.recordedDayZone(date: LocalDate, phone: ZoneId = He
         date.atStartOfDay(ZoneOffset.ofHours(EARLIEST_HOURS)).toInstant(),
         date.plusDays(1).atStartOfDay(ZoneOffset.ofHours(LATEST_HOURS)).toInstant(),
     )
-    val probes: List<suspend () -> List<Pair<Instant, ZoneOffset>>> = listOf(
+    val probes: List<suspend () -> List<Stamp>> = listOf(
         {
-            read(ExerciseSessionRecord::class, range).mapNotNull { r -> r.endZoneOffset?.let { r.endTime to it } } +
-                read(SleepSessionRecord::class, range).mapNotNull { r -> r.endZoneOffset?.let { r.endTime to it } }
+            read(ExerciseSessionRecord::class, range).mapNotNull { r -> stamp(r.endTime, r.endZoneOffset, r) } +
+                read(SleepSessionRecord::class, range).mapNotNull { r -> stamp(r.endTime, r.endZoneOffset, r) }
         },
         {
-            val moments = mutableListOf<Pair<Instant, ZoneOffset>>()
+            val stamps = mutableListOf<Stamp>()
             forEachPage(StepsRecord::class, range) { page ->
-                page.forEach { r -> r.startZoneOffset?.let { moments += r.startTime to it } }
+                page.forEach { r -> stamp(r.startTime, r.startZoneOffset, r)?.let { stamps += it } }
             }
-            moments
+            stamps
         },
         {
-            val moments = mutableListOf<Pair<Instant, ZoneOffset>>()
+            val stamps = mutableListOf<Stamp>()
             forEachPage(HeartRateRecord::class, range) { page ->
-                page.forEach { r -> r.startZoneOffset?.let { moments += r.startTime to it } }
+                page.forEach { r -> stamp(r.startTime, r.startZoneOffset, r)?.let { stamps += it } }
             }
-            moments
+            stamps
         },
     )
     for (probe in probes) {
-        val moments = catching { probe() }.getOrDefault(emptyList())
+        val moments = settled(catching { probe() }.getOrDefault(emptyList()), phone)
             .filter { (time, offset) -> time.atOffset(offset).toLocalDate() == date }
         if (moments.isNotEmpty()) return zoneOfDay(date, moments, phone)
     }
@@ -182,6 +183,44 @@ fun clockShifts(moments: List<Pair<Instant, ZoneOffset>>, day: ClosedRange<Insta
         .filter { (a, b) -> a.second != b.second }
         .map { (a, b) -> ClockShift(a.second, b.second, a.first..b.first) }
         .filter { it.window.start < day.endInclusive && it.window.endInclusive > day.start }
+
+/** A record's time with the offset its writer stamped on it, and that writer. */
+data class Stamp(val time: Instant, val offset: ZoneOffset, val writer: String)
+
+fun stamp(time: Instant, offset: ZoneOffset?, record: Record): Stamp? =
+    offset?.let { Stamp(time, it, record.metadata.dataOrigin.packageName) }
+
+/**
+ * [stamps] as times and offsets, without the writers that disagree with another about the clock.
+ *
+ * Two apps can record the same night on two clocks: on 30.11.2026 a user at home in Germany
+ * had one night from a watch's app stamped +00:00 and the same night from a sleep app stamped
+ * +01:00, ending four minutes apart. Read as one sequence, the clock changed to GMT and back
+ * overnight, and the day was drawn on GMT -- with no journey at all.
+ *
+ * A writer is set aside where another writer's stamps overlap its own in time, share none of
+ * its offsets, and agree with the phone's clock while its own do not. On a real journey each
+ * writer changes its own offset (both did, flying to Ecuador, 07.11.2026), and two writers
+ * active at different hours of a travel day do not overlap, so neither is touched. Where no
+ * side matches the phone, nothing tells which is right, and everything is kept.
+ */
+fun settled(stamps: List<Stamp>, phone: ZoneId): List<Pair<Instant, ZoneOffset>> {
+    val byWriter = stamps.groupBy { it.writer }
+    fun onPhone(own: List<Stamp>) = own.any { it.offset == phone.rules.getOffset(it.time) }
+    fun overlap(a: List<Stamp>, b: List<Stamp>) =
+        a.minOf { it.time } <= b.maxOf { it.time }.plus(OVERLAP_SLACK) &&
+            b.minOf { it.time } <= a.maxOf { it.time }.plus(OVERLAP_SLACK)
+    val outvoted = byWriter.filter { (writer, own) ->
+        !onPhone(own) && byWriter.any { (other, theirs) ->
+            other != writer && onPhone(theirs) && overlap(own, theirs) &&
+                own.none { mine -> theirs.any { it.offset == mine.offset } }
+        }
+    }.keys
+    return stamps.filter { it.writer !in outvoted }.map { it.time to it.offset }
+}
+
+/** Two writers' records of one night end minutes apart, not at the same instant. */
+private val OVERLAP_SLACK: Duration = Duration.ofHours(1)
 
 private const val EARLIEST_HOURS = 14
 private const val LATEST_HOURS = -12

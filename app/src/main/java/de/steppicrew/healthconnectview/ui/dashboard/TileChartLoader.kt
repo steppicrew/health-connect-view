@@ -3,6 +3,8 @@ package de.steppicrew.healthconnectview.ui.dashboard
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import de.steppicrew.healthconnectview.health.clockShifts
+import de.steppicrew.healthconnectview.health.settled
+import de.steppicrew.healthconnectview.health.stamp
 import de.steppicrew.healthconnectview.health.ClockChange
 import kotlinx.coroutines.async
 import de.steppicrew.healthconnectview.health.clockChanges
@@ -148,14 +150,15 @@ internal class TileChartLoader(
                 } else {
                     val day = date.atStartOfDay(zone).toInstant()..date.plusDays(1).atStartOfDay(zone).toInstant()
                     val range = TimeRangeFilter.between(day.start.minus(SHIFT_REACH), minOf(day.endInclusive.plus(SHIFT_REACH), Instant.now()))
-                    val moments = catching {
+                    val stamps = catching {
                         repository.read(ExerciseSessionRecord::class, range).flatMap { r ->
-                            listOfNotNull(r.startZoneOffset?.let { r.startTime to it }, r.endZoneOffset?.let { r.endTime to it })
+                            listOfNotNull(stamp(r.startTime, r.startZoneOffset, r), stamp(r.endTime, r.endZoneOffset, r))
                         } + repository.read(SleepSessionRecord::class, range).flatMap { r ->
-                            listOfNotNull(r.startZoneOffset?.let { r.startTime to it }, r.endZoneOffset?.let { r.endTime to it })
+                            listOfNotNull(stamp(r.startTime, r.startZoneOffset, r), stamp(r.endTime, r.endZoneOffset, r))
                         }
                     }.getOrDefault(emptyList())
-                    clockShifts(moments, day)
+                    // Two apps on two clocks for one night are not a journey; see [settled].
+                    clockShifts(settled(stamps, HealthRepository.DEFAULT_ZONE), day)
                 }
                 changes to shifts
             }
