@@ -517,7 +517,7 @@ class DashboardViewModel(
             loadTilesSharing()
         } finally {
             // Counts only: how much one load asks twice is worth measuring from adb.
-            shared.sharedReads?.let { Log.i(TAG, "reads: ${it.issued} sent, ${it.shared} shared") }
+            shared.sharedReads?.let { Log.i(TAG, "reads: ${it.issued} sent, ${it.shared} shared, ${it.calls} calls, ${HealthRepository.callsSent.get()} since start") }
             // Unless a newer load has taken over: its reads must stay shared.
             if (repository === shared) repository = base
         }

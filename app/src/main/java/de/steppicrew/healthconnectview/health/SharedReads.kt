@@ -27,10 +27,21 @@ import java.util.concurrent.atomic.AtomicInteger
 class SharedReads {
     private val issuedCount = AtomicInteger()
     private val sharedCount = AtomicInteger()
+    private val callCount = AtomicInteger()
 
     /** Reads sent to Health Connect, and requests answered by one already sent. */
     val issued: Int get() = issuedCount.get()
     val shared: Int get() = sharedCount.get()
+
+    /**
+     * Calls this load made to Health Connect, each page and monthly piece counted: what its
+     * quota counts, where [issued] counts a paged read or a year in pieces once.
+     */
+    val calls: Int get() = callCount.get()
+
+    internal fun noteCall() {
+        callCount.incrementAndGet()
+    }
 
     internal val records = Answers<List<Record>>()
     internal val oldest = Answers<Record?>()

@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.time.Duration
+import java.util.concurrent.atomic.AtomicInteger
 import java.time.Period
 import java.time.ZoneId
 import kotlin.reflect.KClass
@@ -54,6 +55,8 @@ class HealthRepository private constructor(
      * the app's quota is noted in [RateLimit] for the screens to explain, and passed on.
      */
     private suspend fun <R> call(request: suspend HealthConnectClient.() -> R): R = try {
+        sharedReads?.noteCall()
+        callsSent.incrementAndGet()
         client.request()
     } catch (e: CancellationException) {
         throw e
@@ -454,6 +457,9 @@ class HealthRepository private constructor(
     }
 
     companion object {
+        /** Calls this process made to Health Connect, for logging; a count, never a value. */
+        val callsSent = AtomicInteger()
+
         /** The last permissions Health Connect reported, for when it refuses to say; not health data. */
         @Volatile
         private var lastGranted: Set<String>? = null

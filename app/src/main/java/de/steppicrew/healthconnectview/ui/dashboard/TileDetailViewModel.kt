@@ -514,7 +514,7 @@ class TileDetailViewModel(
             try {
                 loadShown(spec)
             } finally {
-                shared.sharedReads?.let { Log.d(TAG, "reads: ${it.issued} sent, ${it.shared} shared") }
+                shared.sharedReads?.let { Log.d(TAG, "reads: ${it.issued} sent, ${it.shared} shared, ${it.calls} calls, ${HealthRepository.callsSent.get()} since start") }
                 // Unless a newer load has taken over: its reads must stay shared.
                 if (repository === shared) repository = base
             }
