@@ -501,6 +501,11 @@
     <string name="detail_error_title">Veriler okunamadı</string>
     <string name="rate_limit_title">Health Connect istekleri duraklatıyor</string>
     <string name="rate_limit_body">Bu uygulama kısa sürede Health Connect\'ten çok sık veri istedi, bu yüzden Health Connect bir süre yeni istekleri reddediyor. Verileriniz etkilenmedi. Birkaç dakika sonra tekrar deneyin.</string>
+    <string name="settings_keep_days">Önceki günleri bellekte tut</string>
+    <string name="settings_keep_days_body">Geçmiş günlerin günlük toplamları uygulama açıkken bellekte kalır; böylece ekranlar arasında geçerken Health Connect\'e daha seyrek sorulur. Cihaza asla kaydedilmez; uygulamadan çıktığınızda silinir.</string>
+    <string name="settings_fewer_reads">Health Connect\'e daha az istek</string>
+    <string name="settings_fewer_reads_body">Pano, her biri bir yıla kadar veri okuyan serileri ve uyarlanabilir hedefleri göstermez. Halkalar sabit hedeflerini korur.</string>
+    <string name="rate_limit_settings_hint">Daha seyrek sormak için ayarlarda “%1$s” veya “%2$s” seçeneğini açın.</string>
     <string name="detail_written_by">Yazan: %1$s</string>
     <string name="source_phone_sensors">Bu telefon</string>
     <string name="session_sleep">Uyku</string>

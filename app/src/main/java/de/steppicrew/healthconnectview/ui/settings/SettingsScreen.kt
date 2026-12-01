@@ -377,6 +377,21 @@ fun SettingsScreen(
                 )
             }
 
+            // Two ways to ask Health Connect less often, for anyone it has started refusing:
+            // its quota counts every call, and a dashboard of year goals makes hundreds.
+            SwitchRow(
+                title = stringResource(R.string.settings_keep_days),
+                body = stringResource(R.string.settings_keep_days_body),
+                checked = settings.keepPastDays,
+                onCheckedChange = viewModel::setKeepPastDays,
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_fewer_reads),
+                body = stringResource(R.string.settings_fewer_reads_body),
+                checked = settings.fewerReads,
+                onCheckedChange = viewModel::setFewerReads,
+            )
+
             // The overlap winner is Health Connect's own priority list, which is not readable
             // or writable through the Jetpack client -- so this points at it rather than
             // inventing a ranking that would disagree with the platform.

@@ -86,11 +86,16 @@ data class Settings(
      * year alone: it is all the formula needs.
      */
     val birthYear: Int? = null,
+    /** Past days' totals kept in memory while the app is open; see `ReadPolicy.keepPastDays`. */
+    val keepPastDays: Boolean = false,
+    /** The dashboard leaves out the reads of a year that cost most; see `ReadPolicy.fewerReads`. */
+    val fewerReads: Boolean = false,
 )
 
 /**
- * App preferences. Display choices only -- no health data, and nothing that changes what is
- * read from Health Connect.
+ * App preferences. Display choices and how much is read -- no health data. Two settings change
+ * what is read from Health Connect, both to ask it less often: [Settings.keepPastDays] and
+ * [Settings.fewerReads].
  *
  * Language is deliberately absent: on Android 13+ it belongs to the platform's per-app
  * language setting, which the settings screen opens rather than duplicating. A private
@@ -119,6 +124,8 @@ class SettingsStore(private val context: Context) {
                 ?: if (prefs[KEY_MAX_HEART_RATE] != null) MaxRule.SET else MaxRule.HIGHER,
             maxHeartRate = prefs[KEY_MAX_HEART_RATE],
             birthYear = prefs[KEY_BIRTH_YEAR],
+            keepPastDays = prefs[KEY_KEEP_PAST_DAYS] ?: false,
+            fewerReads = prefs[KEY_FEWER_READS] ?: false,
         )
     }
 
@@ -158,6 +165,14 @@ class SettingsStore(private val context: Context) {
         context.settingsDataStore.edit { it[KEY_ROLLING_MEAN] = show }
     }
 
+    suspend fun setKeepPastDays(keep: Boolean) {
+        context.settingsDataStore.edit { it[KEY_KEEP_PAST_DAYS] = keep }
+    }
+
+    suspend fun setFewerReads(fewer: Boolean) {
+        context.settingsDataStore.edit { it[KEY_FEWER_READS] = fewer }
+    }
+
     suspend fun setDynamicColor(enabled: Boolean) {
         context.settingsDataStore.edit { it[KEY_DYNAMIC_COLOR] = enabled }
     }
@@ -193,6 +208,8 @@ class SettingsStore(private val context: Context) {
         val KEY_GLUCOSE = stringPreferencesKey("glucose_unit")
         val KEY_SINGLE_NIGHTS = booleanPreferencesKey("show_single_nights")
         val KEY_ROLLING_MEAN = booleanPreferencesKey("show_rolling_mean")
+        val KEY_KEEP_PAST_DAYS = booleanPreferencesKey("keep_past_days")
+        val KEY_FEWER_READS = booleanPreferencesKey("fewer_reads")
         val KEY_MAX_HEART_RATE = intPreferencesKey("max_heart_rate")
         val KEY_BIRTH_YEAR = intPreferencesKey("birth_year")
         val KEY_MAX_RULE = stringPreferencesKey("max_heart_rate_rule")

@@ -527,6 +527,11 @@
     <string name="detail_error_title">Не удалось прочитать данные</string>
     <string name="rate_limit_title">Health Connect приостановил запросы</string>
     <string name="rate_limit_body">Это приложение слишком часто запрашивало данные у Health Connect за короткое время, поэтому Health Connect временно отклоняет новые запросы. Ваши данные не затронуты. Повторите попытку через несколько минут.</string>
+    <string name="settings_keep_days">Хранить прошлые дни в памяти</string>
+    <string name="settings_keep_days_body">Дневные итоги прошедших дней остаются в памяти, пока приложение открыто, поэтому при переходе между экранами Health Connect опрашивается реже. Никогда не сохраняются на устройстве; удаляются, когда вы выходите из приложения.</string>
+    <string name="settings_fewer_reads">Меньше запросов к Health Connect</string>
+    <string name="settings_fewer_reads_body">Панель не показывает серии и адаптивные цели, каждая из которых читает данные до года. Кольца сохраняют фиксированную цель.</string>
+    <string name="rate_limit_settings_hint">Чтобы запросов было меньше, включите в настройках «%1$s» или «%2$s».</string>
     <string name="detail_written_by">Записано: %1$s</string>
     <string name="source_phone_sensors">Этот телефон</string>
     <string name="session_sleep">Сон</string>

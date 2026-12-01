@@ -532,6 +532,11 @@
     <string name="detail_error_title">Could not read data</string>
     <string name="rate_limit_title">Health Connect is pausing requests</string>
     <string name="rate_limit_body">This app asked Health Connect for data too often in a short time, so Health Connect is turning down further requests for a while. Your data is not affected. Please try again in a few minutes.</string>
+    <string name="settings_keep_days">Keep earlier days in memory</string>
+    <string name="settings_keep_days_body">Daily totals of past days stay in memory while the app is open, so moving between screens asks Health Connect less often. Never written to storage; dropped when you leave the app.</string>
+    <string name="settings_fewer_reads">Fewer Health Connect requests</string>
+    <string name="settings_fewer_reads_body">The dashboard leaves out streaks and adaptive goals, which read up to a year of data each. Rings keep their fixed goal.</string>
+    <string name="rate_limit_settings_hint">To ask less often, turn on “%1$s” or “%2$s” in the settings.</string>
     <string name="detail_written_by">Written by %1$s</string>
     <string name="source_phone_sensors">This phone</string>
     <string name="session_sleep">Sleep</string>

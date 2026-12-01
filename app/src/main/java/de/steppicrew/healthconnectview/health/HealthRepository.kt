@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.time.Duration
+import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicInteger
 import java.time.Period
 import java.time.ZoneId
@@ -87,7 +88,11 @@ class HealthRepository private constructor(
             if (attempt > 0) delay(PERMISSION_RETRY_MS shl (attempt - 1))
             try {
                 return withContext(Dispatchers.IO) { call { permissionController.getGrantedPermissions() } }
-                    .also { lastGranted = it }
+                    .also { granted ->
+                        // Days kept under other permissions may hold what is no longer readable.
+                        if (lastGranted != null && granted != lastGranted) PastDays.clear()
+                        lastGranted = granted
+                    }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -350,26 +355,45 @@ class HealthRepository private constructor(
         also: Set<AggregateMetric<*>> = emptySet(),
     ): List<AggregationResultGroupedByPeriod> = ask({ periods }, listOf("periods", setOf(metric) + also, range, bucket, origins)) {
         withContext(Dispatchers.IO) {
+            val metrics = setOf(metric) + also
             val start = range.localStartTime
             val end = range.localEndTime
-            val pieces = if (start != null && end != null) aggregationPieces(start, end, bucket) else null
-            if (pieces == null) {
-                call { aggregateGroupByPeriod(
-                    AggregateGroupByPeriodRequest(setOf(metric) + also, range, bucket, origins),
-                ) }
+            if (start != null && end != null && bucket == Period.ofDays(1) && ReadPolicy.keepPastDays && PastDays.fits(start, end)) {
+                PastDays.daily(metrics, origins, start, end, LocalDate.now()) { from, to ->
+                    periods(metrics, TimeRangeFilter.between(from, to), bucket, origins)
+                }
             } else {
-                // One after another: Health Connect answers them one at a time anyway, and
-                // between two pieces another tile's call gets its turn.
-                pieces.flatMap { piece ->
-                    call { aggregateGroupByPeriod(
+                periods(metrics, range, bucket, origins)
+            }
+        }
+    }
+
+    /** [bucketedTotals] from Health Connect: a long range as about a month per call. */
+    private suspend fun periods(
+        metrics: Set<AggregateMetric<*>>,
+        range: TimeRangeFilter,
+        bucket: Period,
+        origins: Set<DataOrigin>,
+    ): List<AggregationResultGroupedByPeriod> {
+        val start = range.localStartTime
+        val end = range.localEndTime
+        val pieces = if (start != null && end != null) aggregationPieces(start, end, bucket) else null
+        return if (pieces == null) {
+            call { aggregateGroupByPeriod(AggregateGroupByPeriodRequest(metrics, range, bucket, origins)) }
+        } else {
+            // One after another: Health Connect answers them one at a time anyway, and
+            // between two pieces another tile's call gets its turn.
+            pieces.flatMap { piece ->
+                call {
+                    aggregateGroupByPeriod(
                         AggregateGroupByPeriodRequest(
-                            metrics = setOf(metric) + also,
+                            metrics = metrics,
                             timeRangeFilter = TimeRangeFilter.between(piece.from, piece.to),
                             timeRangeSlicer = bucket,
                             dataOriginFilter = origins,
                         ),
-                    ) }.filter { it.startTime >= piece.keepFrom }
-                }
+                    )
+                }.filter { it.startTime >= piece.keepFrom }
             }
         }
     }

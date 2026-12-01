@@ -501,6 +501,11 @@
     <string name="detail_error_title">Gegevens konden niet worden gelezen</string>
     <string name="rate_limit_title">Health Connect pauzeert verzoeken</string>
     <string name="rate_limit_body">Deze app heeft Health Connect in korte tijd te vaak om gegevens gevraagd, daarom weigert Health Connect een tijdje nieuwe verzoeken. Je gegevens zijn niet aangetast. Probeer het over een paar minuten opnieuw.</string>
+    <string name="settings_keep_days">Eerdere dagen in het geheugen houden</string>
+    <string name="settings_keep_days_body">De dagtotalen van eerdere dagen blijven in het geheugen zolang de app open is, zodat wisselen tussen schermen Health Connect minder vaak bevraagt. Nooit op het apparaat opgeslagen; gewist als je de app verlaat.</string>
+    <string name="settings_fewer_reads">Minder verzoeken aan Health Connect</string>
+    <string name="settings_fewer_reads_body">Het dashboard laat reeksen en adaptieve doelen weg, die elk tot een jaar aan gegevens lezen. Ringen houden hun vaste doel.</string>
+    <string name="rate_limit_settings_hint">Zet ‘%1$s’ of ‘%2$s’ aan in de instellingen om minder vaak te vragen.</string>
     <string name="detail_written_by">Geschreven door %1$s</string>
     <string name="source_phone_sensors">Deze telefoon</string>
     <string name="session_sleep">Slaap</string>

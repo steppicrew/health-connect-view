@@ -2,6 +2,7 @@ package de.steppicrew.healthconnectview
 
 import android.app.Application
 import de.steppicrew.healthconnectview.billing.AppEntitlements
+import de.steppicrew.healthconnectview.health.ReadPolicy
 import de.steppicrew.healthconnectview.registry.Units
 import de.steppicrew.healthconnectview.settings.SettingsStore
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +31,17 @@ class HealthConnectViewApp : Application() {
         val initial = runBlocking { store.settings.first() }
         Units.system = initial.units.resolve(Locale.getDefault())
         Units.glucose = initial.glucose.resolve(Locale.getDefault())
+        ReadPolicy.keepPastDays = initial.keepPastDays
+        ReadPolicy.fewerReads = initial.fewerReads
+        scope.launch {
+            store.settings
+                .map { it.keepPastDays to it.fewerReads }
+                .distinctUntilChanged()
+                .collect { (keep, fewer) ->
+                    ReadPolicy.keepPastDays = keep
+                    ReadPolicy.fewerReads = fewer
+                }
+        }
         scope.launch {
             store.settings
                 .map { it.units to it.glucose }

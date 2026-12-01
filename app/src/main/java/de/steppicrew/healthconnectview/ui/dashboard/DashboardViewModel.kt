@@ -39,6 +39,7 @@ import de.steppicrew.healthconnectview.health.CYCLE_TILE_DAYS
 import de.steppicrew.healthconnectview.health.CycleDay
 import de.steppicrew.healthconnectview.health.CycleRecords
 import de.steppicrew.healthconnectview.health.HealthRepository
+import de.steppicrew.healthconnectview.health.ReadPolicy
 import de.steppicrew.healthconnectview.health.cycleNow
 import de.steppicrew.healthconnectview.health.mergeCycleDays
 import de.steppicrew.healthconnectview.health.trendBefore
@@ -179,6 +180,8 @@ class DashboardViewModel(
         /** Values are converted as they are read, so a change of units needs a fresh read. */
         val units: UnitSystem = Units.system,
         val glucose: GlucoseUnit = Units.glucose,
+        /** Streaks and adaptive goals come and go with it, so a change must cost a reload. */
+        val fewerReads: Boolean = ReadPolicy.fewerReads,
     ) {
         fun isFresh(now: Long, other: CacheKey): Boolean =
             date == other.date &&
@@ -187,6 +190,7 @@ class DashboardViewModel(
                 preferred == other.preferred &&
                 units == other.units &&
                 glucose == other.glucose &&
+                fewerReads == other.fewerReads &&
                 granted == other.granted &&
                 now - loadedAt < CACHE_TTL_MS
     }
@@ -1319,8 +1323,14 @@ class DashboardViewModel(
                             catching { repository.trendBefore(it, date, origins)?.direction }.getOrNull()
                         }
                     }
-                    val (streak, goal) = gate.withPermit { catching { streakOf(data, date, origins) }.getOrNull() }
-                        ?: (0 to data.adaptiveGoal)
+                    // A streak and an adaptive goal each read up to a year of daily totals: the
+                    // reads "fewer requests" leaves out. The ring keeps its fixed goal.
+                    val (streak, goal) = if (ReadPolicy.fewerReads) {
+                        0 to null
+                    } else {
+                        gate.withPermit { catching { streakOf(data, date, origins) }.getOrNull() }
+                            ?: (0 to data.adaptiveGoal)
+                    }
                     data.copy(trend = trend, streak = streak, adaptiveGoal = goal)
                 }
             }.awaitAll()

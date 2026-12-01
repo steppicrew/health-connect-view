@@ -15,6 +15,7 @@ import java.time.LocalDate
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.steppicrew.healthconnectview.health.ReadPolicy
 import de.steppicrew.healthconnectview.health.HealthRepository
 import de.steppicrew.healthconnectview.health.MaxRule
 import de.steppicrew.healthconnectview.health.observedMaxHeartRate
@@ -190,6 +191,17 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         // At once, for the same reason as setUnits.
         Units.glucose = glucose.resolve(Locale.getDefault())
         viewModelScope.launch { store.setGlucose(glucose) }
+    }
+
+    /** At once, like [setUnits]: the screen returned to reads under the new choice. */
+    fun setKeepPastDays(keep: Boolean) {
+        ReadPolicy.keepPastDays = keep
+        viewModelScope.launch { store.setKeepPastDays(keep) }
+    }
+
+    fun setFewerReads(fewer: Boolean) {
+        ReadPolicy.fewerReads = fewer
+        viewModelScope.launch { store.setFewerReads(fewer) }
     }
 
     fun setDynamicColor(enabled: Boolean) {

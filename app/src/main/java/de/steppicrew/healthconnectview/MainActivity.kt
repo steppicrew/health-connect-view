@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.health.connect.client.PermissionController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.steppicrew.healthconnectview.health.PastDays
 import de.steppicrew.healthconnectview.nav.DebugNav
 import de.steppicrew.healthconnectview.settings.Settings
 import de.steppicrew.healthconnectview.settings.SettingsStore
@@ -44,6 +45,16 @@ class MainActivity : ComponentActivity() {
      * every time it was closed.
      */
     private var expandChart by mutableStateOf<String?>(null)
+
+    /**
+     * Leaving the app drops the past days kept in memory ([PastDays]): they are for moving
+     * between screens, not for a later visit, and a day synced late shows on return. Not on a
+     * rotation, which stops the activity only to create it again.
+     */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) PastDays.clear()
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

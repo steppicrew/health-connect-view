@@ -527,6 +527,11 @@
     <string name="detail_error_title">Nie udało się odczytać danych</string>
     <string name="rate_limit_title">Health Connect wstrzymuje zapytania</string>
     <string name="rate_limit_body">Ta aplikacja w krótkim czasie zbyt często pytała Health Connect o dane, dlatego Health Connect przez chwilę odrzuca kolejne zapytania. Twoje dane nie są zagrożone. Spróbuj ponownie za kilka minut.</string>
+    <string name="settings_keep_days">Zachowuj wcześniejsze dni w pamięci</string>
+    <string name="settings_keep_days_body">Dzienne sumy z minionych dni pozostają w pamięci, dopóki aplikacja jest otwarta, więc przechodzenie między ekranami rzadziej odpytuje Health Connect. Nigdy nie są zapisywane na urządzeniu; znikają po wyjściu z aplikacji.</string>
+    <string name="settings_fewer_reads">Mniej zapytań do Health Connect</string>
+    <string name="settings_fewer_reads_body">Pulpit pomija serie i cele adaptacyjne, z których każde odczytuje do roku danych. Pierścienie zachowują stały cel.</string>
+    <string name="rate_limit_settings_hint">Aby rzadziej odpytywać, włącz w ustawieniach „%1$s” lub „%2$s”.</string>
     <string name="detail_written_by">Zapisane przez: %1$s</string>
     <string name="source_phone_sensors">Ten telefon</string>
     <string name="session_sleep">Sen</string>

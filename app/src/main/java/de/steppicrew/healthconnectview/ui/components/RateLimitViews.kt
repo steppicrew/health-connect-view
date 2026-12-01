@@ -34,7 +34,11 @@ fun ErrorView(error: UiState.Error, icon: ImageVector, modifier: Modifier = Modi
         MessageView(
             icon = Icons.Default.HourglassTop,
             title = stringResource(R.string.rate_limit_title),
-            body = stringResource(R.string.rate_limit_body),
+            body = stringResource(R.string.rate_limit_body) + "\n\n" + stringResource(
+                R.string.rate_limit_settings_hint,
+                stringResource(R.string.settings_keep_days),
+                stringResource(R.string.settings_fewer_reads),
+            ),
             modifier = modifier,
         )
     } else {
@@ -85,6 +89,17 @@ fun RateLimitNotice(modifier: Modifier = Modifier) {
                 )
                 Text(
                     text = stringResource(R.string.rate_limit_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                // Where to make it happen less: the two settings that ask less often.
+                Text(
+                    text = stringResource(
+                        R.string.rate_limit_settings_hint,
+                        stringResource(R.string.settings_keep_days),
+                        stringResource(R.string.settings_fewer_reads),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.padding(top = 4.dp),

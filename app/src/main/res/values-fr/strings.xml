@@ -514,6 +514,11 @@
     <string name="detail_error_title">Impossible de lire les données</string>
     <string name="rate_limit_title">Santé Connect suspend les demandes</string>
     <string name="rate_limit_body">Cette application a demandé des données à Santé Connect trop souvent en peu de temps : Santé Connect refuse donc les nouvelles demandes pendant un moment. Vos données ne sont pas concernées. Réessayez dans quelques minutes.</string>
+    <string name="settings_keep_days">Garder les jours précédents en mémoire</string>
+    <string name="settings_keep_days_body">Les totaux des jours passés restent en mémoire tant que l’application est ouverte : passer d’un écran à l’autre interroge Santé Connect moins souvent. Jamais enregistrés sur l’appareil ; effacés quand vous quittez l’application.</string>
+    <string name="settings_fewer_reads">Moins de demandes à Santé Connect</string>
+    <string name="settings_fewer_reads_body">Le tableau de bord se passe des séries et des objectifs adaptatifs, qui lisent chacun jusqu’à un an de données. Les anneaux gardent leur objectif fixe.</string>
+    <string name="rate_limit_settings_hint">Pour interroger moins souvent, activez « %1$s » ou « %2$s » dans les paramètres.</string>
     <string name="detail_written_by">Écrit par %1$s</string>
     <string name="source_phone_sensors">Ce téléphone</string>
     <string name="session_sleep">Sommeil</string>

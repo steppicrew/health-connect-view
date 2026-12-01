@@ -488,6 +488,11 @@
     <string name="detail_error_title">Data tidak dapat dibaca</string>
     <string name="rate_limit_title">Health Connect menjeda permintaan</string>
     <string name="rate_limit_body">Aplikasi ini terlalu sering meminta data ke Health Connect dalam waktu singkat, sehingga Health Connect menolak permintaan baru untuk sementara. Data Anda tidak terpengaruh. Coba lagi dalam beberapa menit.</string>
+    <string name="settings_keep_days">Simpan hari sebelumnya di memori</string>
+    <string name="settings_keep_days_body">Total harian dari hari-hari yang lalu tetap di memori selama aplikasi terbuka, sehingga berpindah layar lebih jarang meminta data ke Health Connect. Tidak pernah disimpan di perangkat; dihapus saat Anda keluar dari aplikasi.</string>
+    <string name="settings_fewer_reads">Lebih sedikit permintaan ke Health Connect</string>
+    <string name="settings_fewer_reads_body">Dasbor tidak menampilkan rangkaian dan target adaptif, yang masing-masing membaca data hingga setahun. Cincin tetap memakai target tetapnya.</string>
+    <string name="rate_limit_settings_hint">Agar lebih jarang meminta data, aktifkan “%1$s” atau “%2$s” di setelan.</string>
     <string name="detail_written_by">Ditulis oleh %1$s</string>
     <string name="source_phone_sensors">Ponsel ini</string>
     <string name="session_sleep">Tidur</string>

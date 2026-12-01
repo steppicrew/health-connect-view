@@ -514,6 +514,11 @@
     <string name="detail_error_title">Impossibile leggere i dati</string>
     <string name="rate_limit_title">Connessione Salute sta sospendendo le richieste</string>
     <string name="rate_limit_body">Questa app ha chiesto dati a Connessione Salute troppe volte in poco tempo, quindi Connessione Salute rifiuta nuove richieste per un po\'. I tuoi dati non sono interessati. Riprova tra qualche minuto.</string>
+    <string name="settings_keep_days">Mantieni in memoria i giorni precedenti</string>
+    <string name="settings_keep_days_body">I totali dei giorni passati restano in memoria finché l’app è aperta, così passando da una schermata all’altra si interroga Connessione Salute meno spesso. Mai salvati sul dispositivo; eliminati quando esci dall’app.</string>
+    <string name="settings_fewer_reads">Meno richieste a Connessione Salute</string>
+    <string name="settings_fewer_reads_body">La dashboard rinuncia alle serie e agli obiettivi adattivi, che leggono ciascuno fino a un anno di dati. Gli anelli mantengono il loro obiettivo fisso.</string>
+    <string name="rate_limit_settings_hint">Per interrogare meno spesso, attiva «%1$s» o «%2$s» nelle impostazioni.</string>
     <string name="detail_written_by">Scritto da %1$s</string>
     <string name="source_phone_sensors">Questo telefono</string>
     <string name="session_sleep">Sonno</string>

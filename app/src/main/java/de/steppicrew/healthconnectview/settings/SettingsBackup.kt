@@ -58,6 +58,8 @@ object SettingsBackupCodec {
                 put(FIELD_GLUCOSE, backup.settings.glucose.name)
                 put(FIELD_SINGLE_NIGHTS, backup.settings.showSingleNights)
                 put(FIELD_ROLLING_MEAN, backup.settings.showRollingMean)
+                put(FIELD_KEEP_PAST_DAYS, backup.settings.keepPastDays)
+                put(FIELD_FEWER_READS, backup.settings.fewerReads)
                 put(FIELD_MAX_RULE, backup.settings.maxRule.name)
                 backup.settings.maxHeartRate?.let { put(FIELD_MAX_HEART_RATE, it) }
                 backup.settings.birthYear?.let { put(FIELD_BIRTH_YEAR, it) }
@@ -106,6 +108,8 @@ object SettingsBackupCodec {
                     ?: GlucoseChoice.SYSTEM,
                 showSingleNights = settings?.optBoolean(FIELD_SINGLE_NIGHTS, true) ?: true,
                 showRollingMean = settings?.optBoolean(FIELD_ROLLING_MEAN, false) ?: false,
+                keepPastDays = settings?.optBoolean(FIELD_KEEP_PAST_DAYS, false) ?: false,
+                fewerReads = settings?.optBoolean(FIELD_FEWER_READS, false) ?: false,
                 // Absent in backups from before the rules, where a number set meant it was used.
                 maxRule = settings?.optString(FIELD_MAX_RULE)
                     ?.let { catching { MaxRule.valueOf(it) }.getOrNull() }
@@ -140,6 +144,8 @@ object SettingsBackupCodec {
     private const val FIELD_GLUCOSE = "glucoseUnit"
     private const val FIELD_SINGLE_NIGHTS = "showSingleNights"
     private const val FIELD_ROLLING_MEAN = "showRollingMean"
+    private const val FIELD_KEEP_PAST_DAYS = "keepPastDays"
+    private const val FIELD_FEWER_READS = "fewerReads"
     private const val FIELD_MAX_HEART_RATE = "maxHeartRate"
     private const val FIELD_BIRTH_YEAR = "birthYear"
     private const val FIELD_MAX_RULE = "maxHeartRateRule"

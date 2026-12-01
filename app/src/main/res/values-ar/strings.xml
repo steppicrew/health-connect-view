@@ -553,6 +553,11 @@
     <string name="detail_error_title">تعذّرت قراءة البيانات</string>
     <string name="rate_limit_title">يوقف Health Connect الطلبات مؤقتًا</string>
     <string name="rate_limit_body">طلب هذا التطبيق البيانات من Health Connect مرات كثيرة في وقت قصير، لذلك يرفض Health Connect الطلبات الجديدة لبعض الوقت. لم تتأثر بياناتك. حاول مرة أخرى بعد بضع دقائق.</string>
+    <string name="settings_keep_days">الاحتفاظ بالأيام السابقة في الذاكرة</string>
+    <string name="settings_keep_days_body">تبقى المجاميع اليومية للأيام الماضية في الذاكرة ما دام التطبيق مفتوحًا، فيقلّ سؤال Health Connect عند التنقل بين الشاشات. لا تُحفظ على الجهاز أبدًا؛ وتُحذف عند مغادرة التطبيق.</string>
+    <string name="settings_fewer_reads">طلبات أقل إلى Health Connect</string>
+    <string name="settings_fewer_reads_body">تستغني لوحة المعلومات عن السلاسل والأهداف المتكيّفة، إذ يقرأ كلٌّ منها بيانات تصل إلى عام. تحتفظ الحلقات بهدفها الثابت.</string>
+    <string name="rate_limit_settings_hint">لتقليل الطلبات، فعِّل «%1$s» أو «%2$s» في الإعدادات.</string>
     <string name="detail_written_by">كتبها %1$s</string>
     <string name="source_phone_sensors">هذا الهاتف</string>
     <string name="session_sleep">النوم</string>
