@@ -491,7 +491,7 @@
     <string name="settings_keep_days">在記憶體中保留先前的日子</string>
     <string name="settings_keep_days_body">應用程式開啟期間，過去日子的每日總計會保留在記憶體中，因此切換畫面時向 Health Connect 要求的次數較少。絕不儲存到裝置；離開應用程式時清除。</string>
     <string name="settings_fewer_reads">減少向 Health Connect 的要求</string>
-    <string name="settings_fewer_reads_body">返回時，資訊主頁 5 分鐘後才會重新讀取（向下拉可立即讀取），並且不顯示連續紀錄和自動調整目標；圓環保留固定目標。</string>
+    <string name="settings_fewer_reads_body">返回時，資訊主頁 5 分鐘後才會重新讀取，而且只讀取有變更的資料（向下拉可全部讀取）。不顯示連續紀錄和自動調整目標；圓環保留固定目標。</string>
     <string name="rate_limit_settings_hint">如要減少要求，請在設定中開啟「%1$s」或「%2$s」。</string>
     <string name="detail_written_by">寫入者：%1$s</string>
     <string name="source_phone_sensors">這支手機</string>

@@ -2,6 +2,7 @@ package de.steppicrew.healthconnectview.health
 
 import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.changes.UpsertionChange
 import androidx.health.connect.client.aggregate.AggregateMetric
 import androidx.health.connect.client.aggregate.AggregationResultGroupedByDuration
 import androidx.health.connect.client.aggregate.AggregationResultGroupedByPeriod
@@ -12,6 +13,7 @@ import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.request.AggregateGroupByDurationRequest
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
 import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.request.ChangesTokenRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import kotlinx.coroutines.CancellationException
@@ -475,6 +477,44 @@ class HealthRepository private constructor(
         call("readOne") { readRecord(type, id) }.record
     }
 
+    /**
+     * A token to ask [changedSince] later what was written or deleted for [types] after now.
+     * One call. Kept in memory by its caller only: nothing about a change outlives the process.
+     */
+    suspend fun changesToken(types: Set<KClass<out Record>>): String = withContext(Dispatchers.IO) {
+        call("changesToken") { getChangesToken(ChangesTokenRequest(types)) }
+    }
+
+    /**
+     * The record types written since [token], and the token to ask from next time; [Changes.types]
+     * is null where that cannot be told -- a deletion, which names no type, an expired token, or
+     * more pages than reading everything would be worth. Each page is a call. The records in a
+     * page are looked at for their type and dropped.
+     */
+    suspend fun changedSince(token: String): Changes = withContext(Dispatchers.IO) {
+        val types = mutableSetOf<KClass<out Record>>()
+        var next = token
+        var pages = 0
+        var more: Boolean
+        do {
+            val response = call("changes") { getChanges(next) }
+            if (response.changesTokenExpired) return@withContext Changes(null, null)
+            for (change in response.changes) {
+                when (change) {
+                    is UpsertionChange -> types += change.record::class
+                    else -> return@withContext Changes(null, response.nextChangesToken)
+                }
+            }
+            next = response.nextChangesToken
+            more = response.hasMore
+            pages++
+        } while (more && pages < MAX_CHANGE_PAGES)
+        if (more) Changes(null, next) else Changes(types, next)
+    }
+
+    /** What [changedSince] found: the types written, or null for "reload everything". */
+    class Changes(val types: Set<KClass<out Record>>?, val next: String?)
+
     /** Which apps contributed to a range, so a total can be explained to the user. */
     suspend fun contributingApps(
         metric: AggregateMetric<*>,
@@ -503,6 +543,9 @@ class HealthRepository private constructor(
         private const val PERMISSION_RETRY_MS = 500L
 
         const val PAGE_SIZE = 1000
+
+        /** Past this many pages of changes, reading everything is the cheaper answer to trust. */
+        private const val MAX_CHANGE_PAGES = 10
         const val MAX_RECORDS = 5000
 
         /**

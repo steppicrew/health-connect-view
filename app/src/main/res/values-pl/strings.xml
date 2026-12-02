@@ -530,7 +530,7 @@
     <string name="settings_keep_days">Zachowuj wcześniejsze dni w pamięci</string>
     <string name="settings_keep_days_body">Dzienne sumy z minionych dni pozostają w pamięci, dopóki aplikacja jest otwarta, więc przechodzenie między ekranami rzadziej odpytuje Health Connect. Nigdy nie są zapisywane na urządzeniu; znikają po wyjściu z aplikacji.</string>
     <string name="settings_fewer_reads">Mniej zapytań do Health Connect</string>
-    <string name="settings_fewer_reads_body">Pulpit po powrocie odczytuje dane ponownie dopiero po 5 minutach (przeciągnij w dół, aby odczytać od razu) i pomija serie oraz cele adaptacyjne; pierścienie zachowują stały cel.</string>
+    <string name="settings_fewer_reads_body">Pulpit po powrocie odczytuje dane ponownie dopiero po 5 minutach i tylko to, co się zmieniło (przeciągnij w dół, aby odczytać wszystko). Serie i cele adaptacyjne są pomijane; pierścienie zachowują stały cel.</string>
     <string name="rate_limit_settings_hint">Aby rzadziej odpytywać, włącz w ustawieniach „%1$s” lub „%2$s”.</string>
     <string name="detail_written_by">Zapisane przez: %1$s</string>
     <string name="source_phone_sensors">Ten telefon</string>

@@ -491,7 +491,7 @@
     <string name="settings_keep_days">Simpan hari sebelumnya di memori</string>
     <string name="settings_keep_days_body">Total harian dari hari-hari yang lalu tetap di memori selama aplikasi terbuka, sehingga berpindah layar lebih jarang meminta data ke Health Connect. Tidak pernah disimpan di perangkat; dihapus saat Anda keluar dari aplikasi.</string>
     <string name="settings_fewer_reads">Lebih sedikit permintaan ke Health Connect</string>
-    <string name="settings_fewer_reads_body">Dasbor baru membaca ulang saat Anda kembali setelah 5 menit (tarik ke bawah untuk membaca saat itu juga) dan tidak menampilkan rangkaian serta target adaptif; cincin tetap memakai target tetapnya.</string>
+    <string name="settings_fewer_reads_body">Dasbor baru membaca ulang saat Anda kembali setelah 5 menit, dan hanya yang berubah (tarik ke bawah untuk membaca semuanya). Rangkaian dan target adaptif tidak ditampilkan; cincin tetap memakai target tetapnya.</string>
     <string name="rate_limit_settings_hint">Agar lebih jarang meminta data, aktifkan “%1$s” atau “%2$s” di setelan.</string>
     <string name="detail_written_by">Ditulis oleh %1$s</string>
     <string name="source_phone_sensors">Ponsel ini</string>

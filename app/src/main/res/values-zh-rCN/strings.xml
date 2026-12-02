@@ -491,7 +491,7 @@
     <string name="settings_keep_days">在内存中保留之前的日子</string>
     <string name="settings_keep_days_body">应用打开期间，过去日子的每日总计保留在内存中，因此切换屏幕时向 Health Connect 请求的次数更少。从不保存到设备；离开应用时清除。</string>
     <string name="settings_fewer_reads">减少向 Health Connect 的请求</string>
-    <string name="settings_fewer_reads_body">返回时，仪表板 5 分钟后才会重新读取（下拉可立即读取），并且不显示连续记录和自适应目标；圆环保留固定目标。</string>
+    <string name="settings_fewer_reads_body">返回时，仪表板 5 分钟后才会重新读取，并且只读取有变化的数据（下拉可全部读取）。不显示连续记录和自适应目标；圆环保留固定目标。</string>
     <string name="rate_limit_settings_hint">如需减少请求，请在设置中开启“%1$s”或“%2$s”。</string>
     <string name="detail_written_by">写入者：%1$s</string>
     <string name="source_phone_sensors">此手机</string>

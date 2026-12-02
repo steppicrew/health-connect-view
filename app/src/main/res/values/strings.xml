@@ -535,7 +535,7 @@
     <string name="settings_keep_days">Keep earlier days in memory</string>
     <string name="settings_keep_days_body">Daily totals of past days stay in memory while the app is open, so moving between screens asks Health Connect less often. Never written to storage; dropped when you leave the app.</string>
     <string name="settings_fewer_reads">Fewer Health Connect requests</string>
-    <string name="settings_fewer_reads_body">The dashboard reads again on return only after 5 minutes (pull it down to read at once) and leaves out streaks and adaptive goals; rings keep their fixed goal.</string>
+    <string name="settings_fewer_reads_body">The dashboard reads again on return only after 5 minutes, and then only what has changed (pull it down to read everything at once). Streaks and adaptive goals are left out; rings keep their fixed goal.</string>
     <string name="rate_limit_settings_hint">To ask less often, turn on “%1$s” or “%2$s” in the settings.</string>
     <string name="detail_written_by">Written by %1$s</string>
     <string name="source_phone_sensors">This phone</string>

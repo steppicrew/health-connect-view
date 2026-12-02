@@ -517,7 +517,7 @@
     <string name="settings_keep_days">Mantener los días anteriores en memoria</string>
     <string name="settings_keep_days_body">Los totales de los días pasados se quedan en memoria mientras la aplicación está abierta, así que al cambiar de pantalla se consulta Health Connect menos a menudo. Nunca se guardan en el dispositivo; se descartan al salir de la aplicación.</string>
     <string name="settings_fewer_reads">Menos solicitudes a Health Connect</string>
-    <string name="settings_fewer_reads_body">El panel vuelve a leer los datos al regresar solo tras 5 minutos (desliza hacia abajo para leerlos al momento) y prescinde de las rachas y los objetivos adaptativos; los anillos mantienen su objetivo fijo.</string>
+    <string name="settings_fewer_reads_body">El panel vuelve a leer al regresar solo tras 5 minutos, y solo lo que ha cambiado (desliza hacia abajo para leerlo todo). Se omiten las rachas y los objetivos adaptativos; los anillos mantienen su objetivo fijo.</string>
     <string name="rate_limit_settings_hint">Para consultar menos a menudo, activa «%1$s» o «%2$s» en los ajustes.</string>
     <string name="detail_written_by">Escrito por %1$s</string>
     <string name="source_phone_sensors">Este teléfono</string>

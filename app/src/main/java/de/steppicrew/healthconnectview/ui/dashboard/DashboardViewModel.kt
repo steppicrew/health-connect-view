@@ -38,6 +38,8 @@ import de.steppicrew.healthconnectview.health.Availability
 import de.steppicrew.healthconnectview.health.CYCLE_TILE_DAYS
 import de.steppicrew.healthconnectview.health.CycleDay
 import de.steppicrew.healthconnectview.health.CycleRecords
+import kotlin.reflect.KClass
+import androidx.health.connect.client.records.Record
 import de.steppicrew.healthconnectview.health.CallTally
 import de.steppicrew.healthconnectview.health.HealthRepository
 import de.steppicrew.healthconnectview.health.ReadPolicy
@@ -186,6 +188,10 @@ class DashboardViewModel(
         val fewerReads: Boolean = ReadPolicy.fewerReads,
     ) {
         fun isFresh(now: Long, other: CacheKey): Boolean =
+            sameInputs(other) && now - loadedAt < if (fewerReads) FEWER_READS_TTL_MS else CACHE_TTL_MS
+
+        /** Everything the values depend on but the time: what reading only the changes needs. */
+        fun sameInputs(other: CacheKey): Boolean =
             date == other.date &&
                 tiles == other.tiles &&
                 sources == other.sources &&
@@ -193,9 +199,14 @@ class DashboardViewModel(
                 units == other.units &&
                 glucose == other.glucose &&
                 fewerReads == other.fewerReads &&
-                granted == other.granted &&
-                now - loadedAt < if (fewerReads) FEWER_READS_TTL_MS else CACHE_TTL_MS
+                granted == other.granted
     }
+
+    /**
+     * With "fewer requests": where Health Connect is to say what was written after the last
+     * load, so the next one reads only that. In memory, for this screen; a token, not data.
+     */
+    private var changeToken: String? = null
 
     init {
         refresh()
@@ -591,6 +602,25 @@ class DashboardViewModel(
             return
         }
 
+        // "Fewer requests", past the hold: ask Health Connect what was written since the last
+        // load and read only that. A full load of 37 tiles was about 220 calls on the owner's
+        // phone even with past days kept (01.12.2026); most tiles had not changed. Null where
+        // everything is read: no token yet, a deletion (which names no type), an expired token.
+        val changes = changeToken
+            ?.takeIf { ReadPolicy.fewerReads && loadedTiles != null && cache?.sameInputs(key) == true }
+            ?.let { token -> catching { repository.changedSince(token) }.getOrNull() }
+        val changed: Set<String>? = changes?.types?.mapTo(mutableSetOf()) { it.simpleName.orEmpty() }
+        // The token for the load after this one, taken before reading so nothing written
+        // meanwhile is missed: at worst it is read twice.
+        val nextToken = if (ReadPolicy.fewerReads) {
+            changes?.next ?: catching { repository.changesToken(watchedTypes(granted)) }.getOrNull()
+        } else {
+            null
+        }
+        /** Whether a type's figures still stand: nothing written for it, and not one that grows with time. */
+        fun stands(typeName: String) = changed != null && typeName !in changed && typeName !in GROWS_WITHOUT_RECORDS
+        if (changed != null) Log.i(TAG, "changed since last load: ${changed.size} types")
+
         val previous = if (sameDay) _state.value.tiles.associateBy { it.tile.id } else emptyMap()
         val placeholders = config.tiles.mapNotNull { tile ->
             tile.spec?.let { placeholderOf(tile, it, granted) }
@@ -662,11 +692,14 @@ class DashboardViewModel(
             // gate, not the tiles': sharing theirs, the weeks read after each figure queued behind
             // all 37 tiles and came 15 s late, breathing's month later still (11.11.2026). A type
             // that also has a tile of its own is still read once, since the reads are shared.
-            launch(CallTally.Part("overview")) { loadOverview(granted, date, Semaphore(OVERVIEW_CONCURRENT_READS), started) }
+            launch(CallTally.Part("overview")) { loadOverview(granted, date, Semaphore(OVERVIEW_CONCURRENT_READS), started, ::stands) }
             val loaded = coroutineScope {
                 placeholders.mapIndexed { index, placeholder ->
                     async {
-                        if (!placeholder.granted) {
+                        val standing = previous[placeholder.tile.id]?.takeIf { stands(placeholder.tile.typeName) }
+                        if (standing != null) {
+                            standing
+                        } else if (!placeholder.granted) {
                             placeholder.copy(loading = false)
                         } else {
                             gate.withPermit {
@@ -715,7 +748,8 @@ class DashboardViewModel(
             // cost every per-tile read adds to, so it is worth being able to measure from adb.
             Log.i(TAG, "loaded ${loaded.size} tiles in ${System.currentTimeMillis() - started} ms")
 
-            val trended = withCurrentLayout(loadTrends(loaded, date, gate))
+            val kept = placeholders.filter { previous[it.tile.id] != null && stands(it.tile.typeName) }.map { it.tile.id }.toSet()
+            val trended = withCurrentLayout(loadTrends(loaded, date, gate, kept))
             currentCoroutineContext().ensureActive()
             // Only if nothing has replaced these tiles in the meantime -- a day step or a source
             // change starts a new load, and its tiles must not receive this load's arrows.
@@ -748,6 +782,7 @@ class DashboardViewModel(
             // After the numbers and their arrows, so the tile never holds up a figure. Always this
             // week, whatever day the dashboard shows -- the tile says "this week".
             val insights = _state.value.insights
+                ?.takeUnless { shown -> changed != null && shown.insights != null && insightTypes(granted).none { it.type.simpleName in changed } }
             if (insights != null && !insights.locked) {
                 val read = withContext(CallTally.Part("insights")) {
                     readInsights(repository, sourceStore, insightTypes(granted), LocalDate.now(), gate)
@@ -765,6 +800,7 @@ class DashboardViewModel(
             // maxima, about 5 s on a cold start on the owner's phone (07.11.2026) -- the insights
             // tile above, about 1.5 s, waited behind it while this came before it.
             val active = _state.value.active
+                ?.takeUnless { shown -> changed != null && shown.read != null && ACTIVE_TYPES.none { it in changed } }
             if (active != null && !active.locked) {
                 val read = withContext(CallTally.Part("active")) {
                     readActive(repository, sourceStore, settingsStore, granted, date.minusDays(ACTIVE_DAYS - 1L), date)
@@ -779,8 +815,15 @@ class DashboardViewModel(
         // A failed tile is not an answer worth keeping: the next resume must read it again. Only
         // once the overview is in too: a load cancelled while it read left a figure spinning,
         // and the next resume, finding this, read nothing (11.11.2026).
-        if (read.none(TileData::failed)) cache = key.copy(loadedAt = System.currentTimeMillis())
+        if (read.none(TileData::failed)) {
+            cache = key.copy(loadedAt = System.currentTimeMillis())
+            changeToken = nextToken
+        }
     }
+
+    /** Every granted type, so one token answers for tiles, overview, insights and active minutes alike. */
+    private fun watchedTypes(granted: Set<String>): Set<KClass<out Record>> =
+        RecordRegistry.all.filter { it.permission in granted }.map { it.type }.toSet()
 
     /**
      * A tile of [spec] before it is read: whether it may be, and the app it asks for. The
@@ -809,7 +852,13 @@ class DashboardViewModel(
      * the tiles are, so a slow one -- breathing pages through a month of readings -- holds up
      * only its own figure. Same-day rows already on screen stay until their new ones arrive.
      */
-    private suspend fun loadOverview(granted: Set<String>, date: LocalDate, gate: Semaphore, started: Long) {
+    private suspend fun loadOverview(
+        granted: Set<String>,
+        date: LocalDate,
+        gate: Semaphore,
+        started: Long,
+        stands: (String) -> Boolean = { false },
+    ) {
         val overview = _state.value.overview?.takeIf { !it.locked } ?: return
         // Each type's goal as its own tile keeps it -- a goal is the person's, the same on every
         // tile of a type -- or the type's default where it has no tile.
@@ -843,6 +892,9 @@ class DashboardViewModel(
                         return row
                     }
                     val spec = placeholder.spec
+                    // A row whose type has nothing new keeps its figure, as a tile does.
+                    val shownRow = _state.value.overview?.rows?.getOrNull(index)
+                    if (stands(spec.type.simpleName.orEmpty()) && shownRow != null && !shownRow.data.loading && !shownRow.data.failed) return@launch
                     when {
                         !placeholder.granted -> publish { rows ->
                             rows.mapIndexed { at, shown -> if (at == index) OverviewRow(placeholder.copy(loading = false)) else shown }
@@ -1318,13 +1370,13 @@ class DashboardViewModel(
      * arrow is secondary to the number, so the number no longer waits for it; the streak, which
      * may read back a year, even less so.
      */
-    private suspend fun loadTrends(tiles: List<TileData>, date: LocalDate, gate: Semaphore): List<TileData> =
+    private suspend fun loadTrends(tiles: List<TileData>, date: LocalDate, gate: Semaphore, kept: Set<String> = emptySet()): List<TileData> =
         coroutineScope {
             tiles.map { data ->
                 async(CallTally.Part("trend ${data.tile.typeName}")) {
                     // The arrow compares a day with the weeks before it, so it says nothing
                     // about a tile showing a week or a year; nor does a streak.
-                    if (!data.granted || data.shownSpan != Span.DAY) return@async data
+                    if (!data.granted || data.shownSpan != Span.DAY || data.tile.id in kept) return@async data
                     val origins = data.source?.let { setOf(DataOrigin(it)) } ?: emptySet()
                     val metric = data.spec.aggregate?.takeIf { data.spec.tile.form != TileSpec.Form.SESSIONS }
                     val trend = metric?.let {
@@ -1449,6 +1501,16 @@ class DashboardViewModel(
          * minutes. Pulling the page down still reads at once.
          */
         const val FEWER_READS_TTL_MS = 5 * 60_000L
+
+        /**
+         * Types whose figure grows with the clock, with no record written: basal energy is
+         * derived from height and weight for every hour, and total calories include it. Read
+         * on every load, whatever the changes say.
+         */
+        val GROWS_WITHOUT_RECORDS = setOf("BasalMetabolicRateRecord", "TotalCaloriesBurnedRecord")
+
+        /** What active minutes are found from; see `health/ActiveMinutes.kt`. */
+        val ACTIVE_TYPES = setOf("HeartRateRecord", "StepsRecord", "ExerciseSessionRecord", "DistanceRecord", "RestingHeartRateRecord")
 
         /** How far back a carried reading may come from. */
         const val CARRY_DAYS = 365L
