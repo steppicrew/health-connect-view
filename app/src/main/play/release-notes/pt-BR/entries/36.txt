@@ -1,0 +1,1 @@
+1.14.0 — Com “Menos solicitações ao Conexão Saúde”, o painel lê depois dos 5 minutos só o que mudou: poucas solicitações em vez de centenas. Dois apps que registram uma noite em horários diferentes não contam mais como mudança de horário.

@@ -1,1 +1,1 @@
-1.13.0 — Zuiniger met Health Connect: twee nieuwe instellingen onder Gegevens houden eerdere dagen in het geheugen en het dashboard 5 minuten vast. Pauzeert Health Connect verzoeken, dan meldt de app dat in plaats van geen gegevens te tonen, en een scherm dat je tijdens het laden verlaat, leest opnieuw bij terugkeer.
+1.14.0 — Met ‘Minder verzoeken aan Health Connect’ leest het dashboard na de 5 minuten alleen wat veranderd is: een paar verzoeken in plaats van honderden. Twee apps die één nacht met verschillende klokken vastleggen, tellen niet meer als tijdwisseling.

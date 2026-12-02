@@ -1,0 +1,1 @@
+1.14.0 — Con «Meno richieste a Connessione Salute», dopo i 5 minuti la dashboard rilegge solo ciò che è cambiato: poche richieste invece di centinaia. Due app che registrano una notte con orari diversi non contano più come cambio d’ora.

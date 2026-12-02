@@ -1,0 +1,1 @@
+1.14.0 — Mit „Weniger Anfragen an Health Connect“ liest das Dashboard nach den 5 Minuten nur noch, was sich geändert hat: wenige statt Hunderter Anfragen. Zeichnen zwei Apps dieselbe Nacht mit unterschiedlicher Uhrzeit auf, gilt das nicht mehr als Zeitumstellung.

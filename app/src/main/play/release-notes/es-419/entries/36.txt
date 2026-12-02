@@ -1,0 +1,1 @@
+1.14.0 — Con «Menos solicitudes a Health Connect», el panel solo vuelve a leer lo que ha cambiado tras los 5 minutos: pocas solicitudes en lugar de cientos. Dos aplicaciones que registran una noche con horas distintas ya no cuentan como cambio de hora.

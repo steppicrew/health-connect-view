@@ -1,0 +1,1 @@
+1.14.0 — Met ‘Minder verzoeken aan Health Connect’ leest het dashboard na de 5 minuten alleen wat veranderd is: een paar verzoeken in plaats van honderden. Twee apps die één nacht met verschillende klokken vastleggen, tellen niet meer als tijdwisseling.

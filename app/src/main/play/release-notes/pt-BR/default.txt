@@ -1,1 +1,1 @@
-1.13.0 — Mais leve com o Conexão Saúde: duas novas configurações em Dados mantêm os dias anteriores na memória e o painel por 5 minutos. Se o Conexão Saúde pausar as solicitações, o app avisa em vez de não mostrar dados, e uma tela deixada durante o carregamento lê de novo quando você volta.
+1.14.0 — Com “Menos solicitações ao Conexão Saúde”, o painel lê depois dos 5 minutos só o que mudou: poucas solicitações em vez de centenas. Dois apps que registram uma noite em horários diferentes não contam mais como mudança de horário.

@@ -1,1 +1,3 @@
+1.14.0 — “Health Connect'e daha az istek” açıkken pano 5 dakikadan sonra yalnızca değişeni okur: yüzlerce yerine birkaç istek. Aynı geceyi farklı saatlerle kaydeden iki uygulama artık saat değişikliği sayılmaz.
+
 1.13.0 — Health Connect'e daha nazik: Veriler altındaki iki yeni ayar önceki günleri bellekte tutar ve panoyu 5 dakika korur. Health Connect istekleri duraklatırsa uygulama veri yok demek yerine bunu belirtir; yüklenirken ayrılan bir ekran dönüşte yeniden okur.

@@ -1,0 +1,1 @@
+1.14.0 — Dengan “Lebih sedikit permintaan ke Health Connect”, dasbor hanya membaca yang berubah setelah 5 menit: beberapa permintaan, bukan ratusan. Dua aplikasi yang mencatat satu malam dengan jam berbeda tidak lagi dianggap pergantian waktu.

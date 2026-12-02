@@ -1,1 +1,1 @@
-1.13.0 — Schonender für Health Connect: Zwei neue Einstellungen unter „Daten“ behalten frühere Tage im Arbeitsspeicher und lassen das Dashboard 5 Minuten stehen. Pausiert Health Connect Anfragen, sagt die App das, statt keine Daten zu zeigen; eine während des Ladens verlassene Ansicht lädt bei der Rückkehr neu.
+1.14.0 — Mit „Weniger Anfragen an Health Connect“ liest das Dashboard nach den 5 Minuten nur noch, was sich geändert hat: wenige statt Hunderter Anfragen. Zeichnen zwei Apps dieselbe Nacht mit unterschiedlicher Uhrzeit auf, gilt das nicht mehr als Zeitumstellung.

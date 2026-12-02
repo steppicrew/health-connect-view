@@ -1,1 +1,1 @@
-1.13.0 — Más suave con Health Connect: dos ajustes nuevos en Datos mantienen los días anteriores en memoria y el panel durante 5 minutos. Si Health Connect pausa las solicitudes, la aplicación lo indica en lugar de no mostrar datos, y una pantalla que dejas mientras carga vuelve a leer al regresar.
+1.14.0 — Con «Menos solicitudes a Health Connect», el panel solo vuelve a leer lo que ha cambiado tras los 5 minutos: pocas solicitudes en lugar de cientos. Dos aplicaciones que registran una noche con horas distintas ya no cuentan como cambio de hora.

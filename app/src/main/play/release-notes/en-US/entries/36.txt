@@ -1,0 +1,1 @@
+1.14.0 — With “Fewer Health Connect requests”, the dashboard reads only what has changed after the 5 minutes: a few requests instead of hundreds. Two apps recording one night on different clocks no longer count as a change of time.
