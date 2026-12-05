@@ -129,7 +129,10 @@ suspend fun HealthRepository.hrvWindow(
     val progress = PageProgress<HeartRateVariabilityRmssdRecord>({ it.time }, onProgress)
     forEachPage(HeartRateVariabilityRmssdRecord::class, TimeRangeFilter.between(from, until), origins, progress) { page ->
         page.forEach {
-            readings += HrvReading(it.time, it.heartRateVariabilityMillis, it.metadata.dataOrigin.packageName)
+            // 0 ms is a missing measurement, not a reading: it would pull the night's mean down.
+            if (it.heartRateVariabilityMillis > 0.0) {
+                readings += HrvReading(it.time, it.heartRateVariabilityMillis, it.metadata.dataOrigin.packageName)
+            }
         }
     }
     val sleeps = sessionsIn(from, until, setOf(Session.Kind.SLEEP))

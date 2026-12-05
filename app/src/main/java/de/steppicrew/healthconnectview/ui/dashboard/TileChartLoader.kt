@@ -547,8 +547,11 @@ internal class TileChartLoader(
         if (hrvSeries == null && span.intradayBucket != null && hrvSummary?.night != null) {
             val low = hrvSummary.day?.usualLow
             val high = hrvSummary.day?.usualHigh
-            if (low != null && high != null) {
-                rangeBand = listOf(ValueBand(windowStart, low, high), ValueBand(windowEnd, low, high))
+            // A point of the band at every reading, so it lies behind them and breaks where
+            // they do. Two points at the window's ends were one run broken by every gap in the
+            // readings, and a whole day, which has gaps, drew no band at all (05.12.2026).
+            if (low != null && high != null && chartPoints.size > 1) {
+                rangeBand = chartPoints.map { ValueBand(it.time, low, high) }
             }
         }
         val headline = total ?: hrvSummary?.let { if (hrvSeries != null) it.day?.weekMean else it.night }

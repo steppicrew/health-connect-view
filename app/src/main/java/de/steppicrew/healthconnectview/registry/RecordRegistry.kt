@@ -491,7 +491,10 @@ object RecordRegistry {
             unitRes = R.string.unit_ms,
             shape = Shape.INSTANT,
             startTime = { it.time },
-            points = { listOf(Point(it.time, it.heartRateVariabilityMillis)) },
+            // As for oxygen saturation and respiratory rate: 0 ms is no measurement -- an RMSSD
+            // of zero would be a heart beating like a metronome -- and charted it pulled the
+            // axis down to 0 on a whole day (05.12.2026). The record list still shows it.
+            points = { listOfNotNull(Point(it.time, it.heartRateVariabilityMillis).takeIf { p -> p.value > 0.0 }) },
             summary = { Formatting.number(it.heartRateVariabilityMillis) + "${Formatting.UNIT_SPACE}ms" },
             // Written once a night, often hours into the morning: until it arrives, the last
             // night's, dated, rather than an empty tile beside a trend arrow.
