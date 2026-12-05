@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "HealthConnectView"
 include(":app")
+include(":baselineprofile")
