@@ -446,6 +446,10 @@
     <string name="span_previous">Раньше</string>
     <string name="span_next">Позже</string>
     <string name="span_now">К текущему периоду</string>
+    <string name="night_view_night">Ночь</string>
+    <string name="night_view_day">Весь день</string>
+    <string name="night_view_from_sleep">Ваш сон %1$s–%2$s, с часом до и после</string>
+    <string name="night_view_fallback">Сон не записан: с %1$s до %2$s</string>
     <string name="date_pick">Выбрать день</string>
     <string name="span_total">Итого</string>
     <string name="span_daily_value">Значение за день</string>

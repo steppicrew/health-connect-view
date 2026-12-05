@@ -203,6 +203,19 @@ class TileDetailViewModel(
     val span: StateFlow<Span> = _span.asStateFlow()
 
     /**
+     * A day of a type measured asleep shown as its night (true) or the calendar day. The
+     * night by default: it is when these readings are taken. Kept for the screen's life.
+     */
+    private val _night = MutableStateFlow(true)
+    val night: StateFlow<Boolean> = _night.asStateFlow()
+
+    fun showNight(night: Boolean) {
+        if (_night.value == night) return
+        _night.value = night
+        reload()
+    }
+
+    /**
      * The day the window on screen ends on, set from the app's shared date at each reload, so
      * a load keeps one window however the date moves while it runs. Stepping moves the shared
      * date (see [SharedDate]), which the dashboard and every other window then end on too.
@@ -471,7 +484,7 @@ class TileDetailViewModel(
         val started = System.currentTimeMillis()
         val earlier = catching {
             TileChartLoader(repository, dashboardStore, today = shownEnd)
-                .chart(spec, span, back, capped, selectedSource, deferExtras = true, withStreak = false)
+                .chart(spec, span, back, capped, selectedSource, deferExtras = true, withStreak = false, night = _night.value)
         }.getOrNull()
         currentCoroutineContext().ensureActive()
         val shift = Duration.between(windowStart(span, back, shownEnd), windowStart(span, offset, shownEnd))
@@ -700,10 +713,10 @@ class TileDetailViewModel(
         val origins = source?.let { setOf(DataOrigin(it)) } ?: emptySet()
         val loader = TileChartLoader(repository, dashboardStore, today = shownEnd)
         val chart = loader
-            .chart(spec, span, offset, historyCapped, source, deferExtras = true) { _progress.value = it }
-        // The list covers the day the chart drew, on the clock it drew it on.
-        val windowStart = windowStart(span, offset, shownEnd, chart.zone)
-        val windowEnd = windowEnd(span, offset, shownEnd, chart.zone)
+            .chart(spec, span, offset, historyCapped, source, deferExtras = true, night = _night.value) { _progress.value = it }
+        // The list covers the day the chart drew, on the clock it drew it on, or its night.
+        val windowStart = chart.night?.start ?: windowStart(span, offset, shownEnd, chart.zone)
+        val windowEnd = chart.night?.end ?: windowEnd(span, offset, shownEnd, chart.zone)
 
         // The chart first, then the list and the picker.
         //

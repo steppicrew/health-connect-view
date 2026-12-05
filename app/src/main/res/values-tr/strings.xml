@@ -428,6 +428,10 @@
     <string name="span_previous">Önceki</string>
     <string name="span_next">Sonraki</string>
     <string name="span_now">Güncel döneme git</string>
+    <string name="night_view_night">Gece</string>
+    <string name="night_view_day">Tüm gün</string>
+    <string name="night_view_from_sleep">Uykunuz %1$s–%2$s, öncesi ve sonrasıyla birer saat</string>
+    <string name="night_view_fallback">Kayıtlı uyku yok: %1$s – %2$s</string>
     <string name="date_pick">Gün seç</string>
     <string name="span_total">Toplam</string>
     <string name="span_daily_value">Günün değeri</string>

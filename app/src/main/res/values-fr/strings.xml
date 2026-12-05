@@ -437,6 +437,10 @@
     <string name="span_previous">Avant</string>
     <string name="span_next">Après</string>
     <string name="span_now">Revenir à aujourd’hui</string>
+    <string name="night_view_night">Nuit</string>
+    <string name="night_view_day">Journée entière</string>
+    <string name="night_view_from_sleep">Votre sommeil %1$s–%2$s, avec une heure avant et après</string>
+    <string name="night_view_fallback">Aucun sommeil enregistré : %1$s à %2$s</string>
     <string name="date_pick">Choisir un jour</string>
     <string name="span_total">Total</string>
     <string name="span_daily_value">Valeur du jour</string>

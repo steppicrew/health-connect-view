@@ -495,7 +495,7 @@ object RecordRegistry {
             summary = { Formatting.number(it.heartRateVariabilityMillis) + "${Formatting.UNIT_SPACE}ms" },
             // Written once a night, often hours into the morning: until it arrives, the last
             // night's, dated, rather than an empty tile beside a trend arrow.
-            tile = TileSpec(TileSpec.Form.NUMBER, markReadings = true, nightlyStatus = true, carryLastReading = true),
+            tile = TileSpec(TileSpec.Form.NUMBER, markReadings = true, nightlyStatus = true, nightView = true, carryLastReading = true),
         ),
         RecordTypeSpec(
             type = OxygenSaturationRecord::class,
@@ -516,6 +516,7 @@ object RecordRegistry {
                 markReadings = true,
                 dailyMeans = true,
                 rollingBaseline = true,
+                nightView = true,
                 referenceRange = ReferenceRange(95.0, 100.0, R.string.reference_spo2),
             ),
         ),
@@ -539,6 +540,7 @@ object RecordRegistry {
                 // The wearer's usual range rather than a dashed mean: "is tonight normal for
                 // me" is read off a band at a glance, and a mean says only where the middle is.
                 usualRange = true,
+                nightView = true,
             ),
         ),
         RecordTypeSpec(
@@ -589,7 +591,7 @@ object RecordRegistry {
             },
             // Read through the night, every few minutes: across days a mean per day with its
             // band, like the other frequent readings.
-            tile = TileSpec(TileSpec.Form.NUMBER, dailyMeans = true),
+            tile = TileSpec(TileSpec.Form.NUMBER, dailyMeans = true, nightView = true),
         ),
         RecordTypeSpec(
             type = HydrationRecord::class,

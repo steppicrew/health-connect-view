@@ -428,6 +428,10 @@
     <string name="span_previous">Eerder</string>
     <string name="span_next">Later</string>
     <string name="span_now">Naar de huidige periode</string>
+    <string name="night_view_night">Nacht</string>
+    <string name="night_view_day">Hele dag</string>
+    <string name="night_view_from_sleep">Je slaap %1$s–%2$s, met een uur ervoor en erna</string>
+    <string name="night_view_fallback">Geen slaap vastgelegd: %1$s tot %2$s</string>
     <string name="date_pick">Kies een dag</string>
     <string name="span_total">Totaal</string>
     <string name="span_daily_value">Waarde van de dag</string>

@@ -428,6 +428,10 @@
     <string name="span_previous">पहले</string>
     <string name="span_next">बाद में</string>
     <string name="span_now">मौजूदा अवधि पर जाएँ</string>
+    <string name="night_view_night">रात</string>
+    <string name="night_view_day">पूरा दिन</string>
+    <string name="night_view_from_sleep">आपकी नींद %1$s–%2$s, पहले और बाद में एक-एक घंटे के साथ</string>
+    <string name="night_view_fallback">कोई नींद दर्ज नहीं: %1$s से %2$s</string>
     <string name="date_pick">दिन चुनें</string>
     <string name="span_total">कुल</string>
     <string name="span_daily_value">दिन की वैल्यू</string>

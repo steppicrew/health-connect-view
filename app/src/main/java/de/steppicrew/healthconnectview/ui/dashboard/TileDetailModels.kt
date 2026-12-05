@@ -56,6 +56,8 @@ data class TileDetailData(
      * `dayZone`), else the phone's.
      */
     val zone: java.time.ZoneId = HealthRepository.DEFAULT_ZONE,
+    /** The night a day of a type measured asleep shows instead of the calendar day; null for a calendar day. */
+    val night: de.steppicrew.healthconnectview.health.NightWindow? = null,
     /** The type's second value where it has one -- diastolic beside systolic -- else empty. */
     val secondaryPoints: List<Point> = emptyList(),
     val secondaryTotal: Double? = null,

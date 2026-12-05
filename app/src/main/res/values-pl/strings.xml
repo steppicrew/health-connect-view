@@ -446,6 +446,10 @@
     <string name="span_previous">Wcześniej</string>
     <string name="span_next">Później</string>
     <string name="span_now">Przejdź do bieżącego okresu</string>
+    <string name="night_view_night">Noc</string>
+    <string name="night_view_day">Cały dzień</string>
+    <string name="night_view_from_sleep">Twój sen %1$s–%2$s, z godziną przed i po</string>
+    <string name="night_view_fallback">Brak zapisanego snu: od %1$s do %2$s</string>
     <string name="date_pick">Wybierz dzień</string>
     <string name="span_total">Łącznie</string>
     <string name="span_daily_value">Wartość dnia</string>

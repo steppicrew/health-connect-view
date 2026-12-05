@@ -419,6 +419,10 @@
     <string name="span_previous">이전</string>
     <string name="span_next">이후</string>
     <string name="span_now">현재 기간으로 이동</string>
+    <string name="night_view_night">밤</string>
+    <string name="night_view_day">하루 전체</string>
+    <string name="night_view_from_sleep">수면 %1$s~%2$s(앞뒤로 1시간 포함)</string>
+    <string name="night_view_fallback">기록된 수면 없음: %1$s~%2$s</string>
     <string name="date_pick">날짜 선택</string>
     <string name="span_total">합계</string>
     <string name="span_daily_value">그날의 값</string>

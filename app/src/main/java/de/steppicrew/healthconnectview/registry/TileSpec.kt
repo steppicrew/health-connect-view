@@ -126,6 +126,12 @@ data class TileSpec(
      */
     val nightlyStatus: Boolean = false,
     /**
+     * Measured mostly asleep: a day view shows the night ending that morning by default, taken
+     * from the main sleep with an hour either side, rather than midnight to midnight, which cut
+     * every night in two (a user's suggestion, 03.12.2026). See `nightWindow`.
+     */
+    val nightView: Boolean = false,
+    /**
      * At most one value a day exists: a resting heart rate, a basal metabolic rate. A day's
      * chart would be one dot on an empty 24-hour axis, so the day window shows the value alone
      * (the headline already has it). Across days the same values are a real series and keep

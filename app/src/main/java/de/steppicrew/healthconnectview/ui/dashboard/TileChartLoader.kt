@@ -1,5 +1,7 @@
 package de.steppicrew.healthconnectview.ui.dashboard
 
+import de.steppicrew.healthconnectview.health.nightSearch
+import de.steppicrew.healthconnectview.health.nightWindow
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import de.steppicrew.healthconnectview.health.clockShifts
@@ -126,6 +128,11 @@ internal class TileChartLoader(
          * draw each with its own.
          */
         tile: Tile? = null,
+        /**
+         * Show a day of a type measured asleep as the night ending that morning (see
+         * [nightWindow]) rather than midnight to midnight. Detail screen only.
+         */
+        night: Boolean = false,
         onProgress: (Float) -> Unit = {},
     ): TileDetailData = coroutineScope {
         dayZone = if (span == Span.DAY) {
@@ -205,8 +212,19 @@ internal class TileChartLoader(
         }
         onProgress(0f)
 
-        val windowStart = windowStart(span, offset, today, dayZone)
-        val windowEnd = windowEnd(span, offset, today, dayZone)
+        val nightShown = if (night && span == Span.DAY && spec.tile.nightView) {
+            val day = span.startDate(offset, today)
+            val search = nightSearch(day, dayZone)
+            val sleeps = catching { repository.sessionsIn(search.start, search.endInclusive, setOf(Session.Kind.SLEEP)) }
+                .getOrDefault(emptyList())
+            nightWindow(day, sleeps, dayZone)
+        } else {
+            null
+        }
+        val windowStart = nightShown?.start ?: windowStart(span, offset, today, dayZone)
+        val windowEnd = nightShown?.end ?: windowEnd(span, offset, today, dayZone)
+        // The day's reads: the night where one is shown, else the day on its own clock.
+        val dayFilter = nightShown?.let { TimeRangeFilter.between(it.start, it.end) } ?: span.instantFilter(offset, today, dayZone)
 
         // Filled in by the bucketed branch below; empty for every other shape of series.
         var emptyBuckets: List<Instant> = emptyList()
@@ -283,14 +301,14 @@ internal class TileChartLoader(
                 duration != null && spec.shape != RecordTypeSpec.Shape.INTERVAL -> {
                     seriesAggregated = false
                     val readings = countingWindow { progress ->
-                        repository.readForChart(spec.type, span.instantFilter(offset, today, dayZone), origins = origins, progress = progress)
+                        repository.readForChart(spec.type, dayFilter, origins = origins, progress = progress)
                     }
                     secondaryPoints = readings.flatMap { spec.secondaryPointsOf(it) }.sortedBy { it.time }
                     readings.flatMap { spec.pointsOf(it) }.sortedBy { it.time }
                 }
 
                 duration != null -> repository
-                    .intradayTotals(metric, span.instantFilter(offset, today, dayZone), duration, origins)
+                    .intradayTotals(metric, dayFilter, duration, origins)
                     .mapNotNull { bucket ->
                         val value = bucket.result[metric]?.let { numericAggregate(it, metric) }
                             ?: return@mapNotNull null
@@ -453,7 +471,7 @@ internal class TileChartLoader(
             // No aggregate metric: chart the readings themselves, via the path that spans the
             // whole window rather than stopping at the newest records.
             countingWindow { progress ->
-                repository.readForChart(spec.type, span.instantFilter(offset, today, dayZone), origins = origins, progress = progress)
+                repository.readForChart(spec.type, dayFilter, origins = origins, progress = progress)
             }
                 .flatMap { spec.pointsOf(it) }
                 .sortedBy { it.time }
@@ -469,7 +487,7 @@ internal class TileChartLoader(
             if (metric != null && source != null) {
                 catching {
                     countingWindow { progress ->
-                        repository.readForChart(spec.type, span.instantFilter(offset, today, dayZone), origins = origins, progress = progress)
+                        repository.readForChart(spec.type, dayFilter, origins = origins, progress = progress)
                     }
                         .flatMap { spec.pointsOf(it) }
                         .sortedBy { it.time }
@@ -880,7 +898,8 @@ internal class TileChartLoader(
                 zonesFor(spec).takeIf { span.intradayBucket != null }
             },
             secondaryZones = DIASTOLIC_ZONES.takeIf { spec.type == BloodPressureRecord::class },
-            extent = dayExtent(span, offset, sessions),
+            extent = nightShown?.let { it.start..it.end } ?: dayExtent(span, offset, sessions),
+            night = nightShown,
             clockChanges = clockChangesRead?.await()?.first.orEmpty(),
             clockShifts = clockChangesRead?.await()?.second.orEmpty(),
             day = span.startDate(offset, today).takeIf { span == Span.DAY },

@@ -422,6 +422,10 @@
     <string name="span_previous">Früher</string>
     <string name="span_next">Später</string>
     <string name="span_now">Zum aktuellen Zeitraum</string>
+    <string name="night_view_night">Nacht</string>
+    <string name="night_view_day">Ganzer Tag</string>
+    <string name="night_view_from_sleep">Ihr Schlaf %1$s–%2$s, mit je einer Stunde davor und danach</string>
+    <string name="night_view_fallback">Kein Schlaf aufgezeichnet: %1$s bis %2$s</string>
     <string name="date_pick">Tag auswählen</string>
     <string name="span_total">Gesamt</string>
     <string name="span_daily_value">Tageswert</string>

@@ -459,6 +459,10 @@
     <string name="span_previous">Earlier</string>
     <string name="span_next">Later</string>
     <string name="span_now">Jump to now</string>
+    <string name="night_view_night">Night</string>
+    <string name="night_view_day">Whole day</string>
+    <string name="night_view_from_sleep">Your sleep %1$s–%2$s, with an hour either side</string>
+    <string name="night_view_fallback">No sleep recorded: %1$s to %2$s</string>
     <string name="date_pick">Choose a day</string>
     <string name="span_total">Total</string>
     <string name="span_daily_value">Value for the day</string>

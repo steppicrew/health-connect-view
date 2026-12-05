@@ -419,6 +419,10 @@
     <string name="span_previous">Sebelumnya</string>
     <string name="span_next">Berikutnya</string>
     <string name="span_now">Ke periode saat ini</string>
+    <string name="night_view_night">Malam</string>
+    <string name="night_view_day">Sepanjang hari</string>
+    <string name="night_view_from_sleep">Tidur Anda %1$s–%2$s, dengan satu jam sebelum dan sesudahnya</string>
+    <string name="night_view_fallback">Tidak ada tidur yang tercatat: %1$s sampai %2$s</string>
     <string name="date_pick">Pilih hari</string>
     <string name="span_total">Total</string>
     <string name="span_daily_value">Nilai hari itu</string>

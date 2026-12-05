@@ -464,6 +464,10 @@
     <string name="span_previous">أقدم</string>
     <string name="span_next">أحدث</string>
     <string name="span_now">الانتقال إلى الفترة الحالية</string>
+    <string name="night_view_night">الليل</string>
+    <string name="night_view_day">اليوم كله</string>
+    <string name="night_view_from_sleep">نومك %1$s–%2$s، مع ساعة قبله وبعده</string>
+    <string name="night_view_fallback">لا نوم مسجّل: من %1$s إلى %2$s</string>
     <string name="date_pick">اختيار يوم</string>
     <string name="span_total">الإجمالي</string>
     <string name="span_daily_value">قيمة اليوم</string>

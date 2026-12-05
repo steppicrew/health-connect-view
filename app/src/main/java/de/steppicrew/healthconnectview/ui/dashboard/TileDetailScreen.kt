@@ -1,5 +1,9 @@
 package de.steppicrew.healthconnectview.ui.dashboard
 
+import de.steppicrew.healthconnectview.health.NightWindow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.FilterChip
 import java.time.LocalTime
 import de.steppicrew.healthconnectview.ui.components.LocalClockZone
 import androidx.activity.compose.LocalActivity
@@ -122,6 +126,7 @@ fun TileDetailScreen(
     val requested = openSession
     val state by viewModel.state.collectAsStateWithLifecycle()
     val span by viewModel.span.collectAsStateWithLifecycle()
+    val night by viewModel.night.collectAsStateWithLifecycle()
     val spec by viewModel.spec.collectAsStateWithLifecycle()
     // Saveable: back from the session screen this composes afresh, and a plain flag would
     // open the requested session again at once, trapping the screen in a loop.
@@ -236,6 +241,10 @@ fun TileDetailScreen(
                 shownDate = end,
                 onPickDate = viewModel::showDate,
             )
+            if (span == Span.DAY && spec?.tile?.nightView == true) {
+                val shown = (state as? UiState.Data)?.value
+                NightChoice(night, shown?.night, shown?.zone ?: HealthRepository.DEFAULT_ZONE, viewModel::showNight)
+            }
 
             // Read by every note that depends on how far back the app may look.
             CompositionLocalProvider(
@@ -634,3 +643,32 @@ private fun CompareAction(typeName: String, load: suspend () -> List<RecordTypeS
     }
     if (picking) CompareTypeDialog(current = typeName, load = load, onDismiss = { picking = false }, onPick = onPick)
 }
+
+/**
+ * Night or whole day, for a type measured asleep, and where the night shown comes from: the
+ * recorded sleep, or the fixed evening-to-noon window where none was found -- said, so a
+ * guessed night is not taken for a recorded one.
+ */
+@Composable
+private fun NightChoice(night: Boolean, window: NightWindow?, zone: java.time.ZoneId, onChoose: (Boolean) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = night, onClick = { onChoose(true) }, label = { Text(stringResource(R.string.night_view_night)) })
+            FilterChip(selected = !night, onClick = { onChoose(false) }, label = { Text(stringResource(R.string.night_view_day)) })
+        }
+        if (night && window != null) {
+            val sleepStart = window.sleepStart
+            val sleepEnd = window.sleepEnd
+            Text(
+                text = if (sleepStart != null && sleepEnd != null) {
+                    stringResource(R.string.night_view_from_sleep, Formatting.time(sleepStart, zone), Formatting.time(sleepEnd, zone))
+                } else {
+                    stringResource(R.string.night_view_fallback, Formatting.time(window.start, zone), Formatting.time(window.end, zone))
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
