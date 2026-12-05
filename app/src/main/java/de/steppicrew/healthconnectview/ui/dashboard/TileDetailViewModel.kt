@@ -392,7 +392,7 @@ class TileDetailViewModel(
     /** The window before, ending the day before this one starts. */
     fun stepBack() {
         SharedDate.set(_span.value.previousEnd(shownEnd))
-        reload()
+        reload(settle = true)
     }
 
     /** Stepping forward past the current window would show an empty future. */
@@ -400,13 +400,13 @@ class TileDetailViewModel(
     fun stepToNow() {
         if (!canStepForward) return
         SharedDate.set(LocalDate.now())
-        reload()
+        reload(settle = true)
     }
 
     fun stepForward() {
         if (!canStepForward) return
         SharedDate.set(_span.value.nextEnd(shownEnd))
-        reload()
+        reload(settle = true)
     }
 
     val canStepForward: Boolean get() = shownEnd.isBefore(LocalDate.now())
@@ -495,7 +495,14 @@ class TileDetailViewModel(
      * swiping on through years while one loads would otherwise let the older load finish last
      * and put its window's list under the newer window's chart.
      */
-    private fun reload() {
+    /**
+     * [settle]: wait [STEP_SETTLE_MS] before the first read, for the stepper. Paging back a
+     * few months took a load per tap, and Health Connect keeps working on requests already
+     * sent when the app cancels them, so the window finally wanted queued behind every one it
+     * passed (a user's report, 03.12.2026) and each spent quota. A tap within the wait
+     * replaces the load before it has asked anything.
+     */
+    private fun reload(settle: Boolean = false) {
         val spec = RecordRegistry.specOrNull(typeName ?: return) ?: run {
             _state.update { UiState.Error("Unknown type") }
             return
@@ -509,6 +516,7 @@ class TileDetailViewModel(
         loadJob?.cancel()
         compareJob?.cancel()
         loadJob = viewModelScope.launch {
+            if (settle) delay(STEP_SETTLE_MS)
             val shared = base.sharing()
             repository = shared
             try {
@@ -935,6 +943,9 @@ class TileDetailViewModel(
         val LATEST_LOOKBACK: Duration = Duration.ofDays(3650)
         /** How long a zoom must settle before the list is re-read for it. */
         const val LIST_DEBOUNCE_MS = 400L
+
+        /** How long the stepper waits for another tap before reading; see [reload]. */
+        const val STEP_SETTLE_MS = 300L
     }
 
 }
