@@ -42,7 +42,8 @@ data class HrvDay(
 }
 
 /**
- * Each night's mean HRV, from the readings taken inside that night's sleep.
+ * Each night's mean HRV, from the readings taken inside that night's sleep -- the main night
+ * credited to the day, see [mainNight], with other writers' copies of it.
  *
  * Health Connect holds HRV only as raw readings -- about one every five minutes through the
  * night on the phone, from Health Sync copying Garmin -- and no aggregate at all, so the
@@ -57,11 +58,14 @@ fun nightlyHrv(readings: List<HrvReading>, sleeps: List<Session>, zone: ZoneId):
     val sorted = readings.sortedBy { it.time }
     return sleeps
         .filter { it.kind == Session.Kind.SLEEP }
-        .groupBy { it.endDay(zone) }
-        .mapNotNull { (date, nights) ->
-            val inside = nights.flatMap { night ->
-                sorted.filter { !it.time.isBefore(night.start) && !it.time.isAfter(night.end) }
-            }.distinct()
+        .map { it.endDay(zone) }
+        .distinct()
+        .mapNotNull { date ->
+            // The night only, as the night view picks it: not every sleep ending that day. A
+            // writer once recorded two daytime sleeps as one session from 09:14 to 19:18, and
+            // its readings, taken awake in between, moved the owner's night value (05.12.2026).
+            val night = mainNight(date, sleeps, zone) ?: return@mapNotNull null
+            val inside = sorted.filter { !it.time.isBefore(night.start) && !it.time.isAfter(night.endInclusive) }
             val writer = inside.groupBy { it.origin }.maxByOrNull { it.value.size }?.value
                 ?: return@mapNotNull null
             HrvNight(date, writer.map { it.millis }.average())

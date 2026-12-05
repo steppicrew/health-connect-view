@@ -35,6 +35,22 @@ data class NightWindow(
  * most nights, so a night with no sleep record still shows its readings rather than nothing.
  */
 fun nightWindow(day: LocalDate, sleeps: List<Session>, zone: ZoneId): NightWindow {
+    val night = mainNight(day, sleeps, zone)
+        ?: return NightWindow(
+            start = day.minusDays(1).atTime(FALLBACK_START).atZone(zone).toInstant(),
+            end = day.atTime(FALLBACK_END).atZone(zone).toInstant(),
+            sleepStart = null,
+            sleepEnd = null,
+        )
+    return NightWindow(night.start.minus(NIGHT_MARGIN), night.endInclusive.plus(NIGHT_MARGIN), night.start, night.endInclusive)
+}
+
+/**
+ * The night credited to [day], as recorded, or null where no sleep ends that day: the choice
+ * [nightWindow] describes, without its margin. Shared with the nightly HRV, so the figure
+ * above a night view is taken from the night the chart shows.
+ */
+fun mainNight(day: LocalDate, sleeps: List<Session>, zone: ZoneId): ClosedRange<Instant>? {
     val nights = sleeps.filter { it.kind == Session.Kind.SLEEP && it.endDay(zone) == day }
     val coreStart = day.atStartOfDay(zone).toInstant()
     val coreEnd = day.atTime(CORE_END).atZone(zone).toInstant()
@@ -45,12 +61,7 @@ fun nightWindow(day: LocalDate, sleeps: List<Session>, zone: ZoneId): NightWindo
     }
     val main = nights.filter { core(it) > Duration.ZERO }.maxByOrNull(::core)
         ?: nights.maxByOrNull { Duration.between(it.start, it.end) }
-        ?: return NightWindow(
-            start = day.minusDays(1).atTime(FALLBACK_START).atZone(zone).toInstant(),
-            end = day.atTime(FALLBACK_END).atZone(zone).toInstant(),
-            sleepStart = null,
-            sleepEnd = null,
-        )
+        ?: return null
     // Grown until nothing more joins: a second writer's copy can reach past the first one's.
     var start = main.start
     var end = main.end
@@ -63,7 +74,7 @@ fun nightWindow(day: LocalDate, sleeps: List<Session>, zone: ZoneId): NightWindo
             if (sleep.end > end) { end = sleep.end; grown = true }
         }
     }
-    return NightWindow(start.minus(NIGHT_MARGIN), end.plus(NIGHT_MARGIN), start, end)
+    return start..end
 }
 
 /** Where to look for the sleeps [nightWindow] needs: from the noon before [day] to its end. */

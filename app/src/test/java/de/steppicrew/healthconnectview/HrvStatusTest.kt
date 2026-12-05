@@ -48,6 +48,25 @@ class HrvStatusTest {
     }
 
     @Test
+    fun `a daytime sleep ending the same day does not join the night`() {
+        // The owner's 05.12.2026: two daytime sleeps recorded as one session, 09:14 to 19:18,
+        // with the waking hours between them inside it.
+        val daytime = Session(
+            start = at(morning, 9, 14),
+            end = at(morning, 19, 18),
+            title = null,
+            kind = Session.Kind.SLEEP,
+            origin = "phone",
+        )
+        val readings = listOf(
+            HrvReading(at(morning, 2), 40.0, "sync"),
+            HrvReading(at(morning, 4), 60.0, "sync"),
+            HrvReading(at(morning, 14), 20.0, "sync"),
+        )
+        assertEquals(listOf(HrvNight(morning, 50.0)), nightlyHrv(readings, listOf(daytime, night(morning)), zone))
+    }
+
+    @Test
     fun `a night copied by two writers counts once`() {
         val readings = listOf(
             HrvReading(at(morning, 1), 40.0, "sync"),
