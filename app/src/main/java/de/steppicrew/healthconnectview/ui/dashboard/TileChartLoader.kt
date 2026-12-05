@@ -539,6 +539,18 @@ internal class TileChartLoader(
                 day = window.days.lastOrNull(),
             )
         }
+        // A day of HRV: the usual range behind it, for the night's average -- drawn as a dashed
+        // line by the chart -- to be set against. Not for the readings themselves: the range is
+        // one of nightly averages, and five-minute readings scatter far wider (22 to 108 ms in
+        // one of the owner's nights against a range of 28-37), so nearly every point would sit
+        // outside it on a perfectly usual night.
+        if (hrvSeries == null && span.intradayBucket != null && hrvSummary?.night != null) {
+            val low = hrvSummary.day?.usualLow
+            val high = hrvSummary.day?.usualHigh
+            if (low != null && high != null) {
+                rangeBand = listOf(ValueBand(windowStart, low, high), ValueBand(windowEnd, low, high))
+            }
+        }
         val headline = total ?: hrvSummary?.let { if (hrvSeries != null) it.day?.weekMean else it.night }
 
         // A goal line only means something against a running total for one day; across days

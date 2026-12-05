@@ -1,5 +1,6 @@
 package de.steppicrew.healthconnectview.ui.dashboard
 
+import de.steppicrew.healthconnectview.registry.Point
 import de.steppicrew.healthconnectview.ui.components.OverlayLine
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -111,6 +112,8 @@ internal fun ChartLegend(data: TileDetailData) {
         data.bars -> R.string.legend_value_bars
         data.cumulative -> R.string.legend_value_cumulative
         data.hrv != null && data.extent == null -> R.string.legend_hrv_week
+        // A day of HRV is its readings; the band behind them is the usual range, not their spread.
+        data.hrv != null -> R.string.legend_value_line
         // A year is bucketed by week, as the caption says; "daily" here contradicted it.
         data.rangeBand.isNotEmpty() && data.weeklyBuckets -> R.string.legend_value_mean_weekly
         data.rangeBand.isNotEmpty() -> R.string.legend_value_mean
@@ -144,7 +147,7 @@ internal fun ChartLegend(data: TileDetailData) {
             trainingShown,
             data.goal != null,
             data.nightPoints.isNotEmpty(),
-            data.baseline.isNotEmpty(),
+            data.baseline.isNotEmpty() || nightAverageLine(data).isNotEmpty(),
             !data.previousYear.isNullOrEmpty(),
         ).count { it }
     if (entries < 2 && !bandShown) return
@@ -209,6 +212,8 @@ internal fun ChartLegend(data: TileDetailData) {
         }
         if (data.baseline.isNotEmpty()) {
             LegendEntry(color = MaterialTheme.colorScheme.onSurfaceVariant, label = R.string.legend_rolling_mean)
+        } else if (nightAverageLine(data).isNotEmpty()) {
+            LegendEntry(color = MaterialTheme.colorScheme.onSurfaceVariant, label = R.string.hrv_night_label)
         }
         if (!data.previousYear.isNullOrEmpty()) {
             LegendEntry(color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PREVIOUS_YEAR_ALPHA), label = R.string.legend_previous_year)
@@ -420,7 +425,7 @@ internal fun DataLineChart(
             standing?.takeIf { it != HrvStanding.WITHIN }?.color()
         },
         scatter = data.nightPoints,
-        baseline = data.baseline,
+        baseline = data.baseline.ifEmpty { nightAverageLine(data) },
         overlays = previousYearOverlay(data),
         // Each training day centred on its point, as the day's value sits at its start; on a
         // day whose clock changed, the hours concerned -- a skipped hour, a moment, a sliver.
@@ -646,3 +651,15 @@ private val LEGEND_SLEEP = Color(0xFF5C7CFA).copy(alpha = LEGEND_BAND_ALPHA)
  * detail screen's toggles and the goal and insight dialogs use it alike.
  */
 internal const val TOGGLE_SIZE = 24
+
+/**
+ * A day of HRV: the night's average as a dashed line across the chart, set against the usual
+ * range behind it -- an average against a range of averages, which is the comparison the
+ * headline makes in words.
+ */
+private fun nightAverageLine(data: TileDetailData): List<Point> {
+    val night = data.hrv?.night ?: return emptyList()
+    val extent = data.extent ?: return emptyList()
+    return listOf(Point(extent.start, night), Point(extent.endInclusive, night))
+}
+
