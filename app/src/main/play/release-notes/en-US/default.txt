@@ -1,3 +1,1 @@
-1.14.0 — With “Fewer Health Connect requests”, the dashboard reads only what has changed after the 5 minutes: a few requests instead of hundreds. Two apps recording one night on different clocks no longer count as a change of time.
-
-1.13.0 — Gentler on Health Connect: two new settings under Data keep earlier days in memory and hold the dashboard for 5 minutes. When Health Connect pauses requests, the app says so instead of showing no data, and a screen left while loading reads again on return.
+1.15.0 — Heart rate variability, Respiratory rate, Oxygen saturation and Skin temperature change show the whole night on the day view, taken from your sleep. Heart rate variability sets the night’s average against your usual range. Resting heart rate and Heart rate variability show the last value until today’s arrives. Faster after installing and when paging through days.

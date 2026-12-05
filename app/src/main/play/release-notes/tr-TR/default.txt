@@ -1,3 +1,1 @@
-1.14.0 — “Health Connect'e daha az istek” açıkken pano 5 dakikadan sonra yalnızca değişeni okur: yüzlerce yerine birkaç istek. Aynı geceyi farklı saatlerle kaydeden iki uygulama artık saat değişikliği sayılmaz.
-
-1.13.0 — Health Connect'e daha nazik: Veriler altındaki iki yeni ayar önceki günleri bellekte tutar ve panoyu 5 dakika korur. Health Connect istekleri duraklatırsa uygulama veri yok demek yerine bunu belirtir; yüklenirken ayrılan bir ekran dönüşte yeniden okur.
+1.15.0 — Kalp atış hızı değişkenliği, Solunum hızı, Oksijen satürasyonu ve Cilt sıcaklığı değişimi gün görünümünde uykunuza göre tüm geceyi gösterir. Kalp atış hızı değişkenliği, gecenin ortalamasını olağan aralığınızla karşılaştırır. Dinlenme nabzı ve Kalp atış hızı değişkenliği, bugünkü değer gelene kadar son değeri gösterir. Kurulumdan sonra ve günler arasında gezinirken daha hızlı.
