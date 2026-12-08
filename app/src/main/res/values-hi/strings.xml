@@ -489,6 +489,8 @@
     <string name="availability_missing_body">इस डिवाइस पर Health Connect नहीं है, इसलिए दिखाने के लिए कोई डेटा नहीं है। Android 14 और उसके बाद के वर्शन में यह सिस्टम सेटिंग का हिस्सा है; पुराने वर्शन में यह एक अलग ऐप है।</string>
     <string name="availability_update_title">Health Connect अपडेट करें</string>
     <string name="availability_update_body">इंस्टॉल किया गया Health Connect वर्शन इतना पुराना है कि यह ऐप उससे डेटा नहीं पढ़ सकता।</string>
+    <string name="availability_install_action">Google Play से इंस्टॉल करें</string>
+    <string name="availability_update_action">Google Play में अपडेट करें</string>
 
     <!-- Catalog -->
     <string name="status_has_data">डेटा है</string>

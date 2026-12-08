@@ -476,6 +476,8 @@
     <string name="availability_missing_body">此设备上没有 Health Connect，因此没有可显示的数据。在 Android 14 及更高版本中，它是系统设置的一部分；在更早的版本中，它是一个单独的应用。</string>
     <string name="availability_update_title">更新 Health Connect</string>
     <string name="availability_update_body">已安装的 Health Connect 版本过旧，此应用无法从中读取数据。</string>
+    <string name="availability_install_action">从 Google Play 安装</string>
+    <string name="availability_update_action">在 Google Play 中更新</string>
 
     <!-- Catalog -->
     <string name="status_has_data">有数据</string>

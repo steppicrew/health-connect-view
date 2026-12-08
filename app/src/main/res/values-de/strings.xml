@@ -483,6 +483,8 @@
     <string name="availability_missing_body">Auf diesem Gerät gibt es keinen Health-Connect-Dienst, daher sind keine Daten vorhanden. Ab Android 14 ist er Teil der Systemeinstellungen, davor eine separate App.</string>
     <string name="availability_update_title">Health Connect aktualisieren</string>
     <string name="availability_update_body">Die installierte Version von Health Connect ist zu alt, damit diese App daraus lesen kann.</string>
+    <string name="availability_install_action">In Google Play installieren</string>
+    <string name="availability_update_action">In Google Play aktualisieren</string>
 
     <!-- Übersicht -->
     <string name="status_has_data">Daten vorhanden</string>

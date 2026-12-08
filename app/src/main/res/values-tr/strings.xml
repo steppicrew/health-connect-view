@@ -489,6 +489,8 @@
     <string name="availability_missing_body">Bu cihazda Health Connect yok; bu yüzden gösterilecek veri de yok. Android 14 ve sonrasında sistem ayarlarının bir parçasıdır; eski sürümlerde ayrı bir uygulamadır.</string>
     <string name="availability_update_title">Health Connect’i güncelleyin</string>
     <string name="availability_update_body">Yüklü Health Connect sürümü, bu uygulamanın ondan okuyabilmesi için çok eski.</string>
+    <string name="availability_install_action">Google Play’den yükleyin</string>
+    <string name="availability_update_action">Google Play’de güncelleyin</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Veri var</string>

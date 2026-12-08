@@ -502,6 +502,8 @@
     <string name="availability_missing_body">Este dispositivo não tem o Conexão Saúde, então não há dados para mostrar. No Android 14 e versões mais recentes, ele faz parte das configurações do sistema; em versões anteriores, é um app separado.</string>
     <string name="availability_update_title">Atualizar o Conexão Saúde</string>
     <string name="availability_update_body">A versão instalada do Conexão Saúde é antiga demais para que este app consiga ler dados dela.</string>
+    <string name="availability_install_action">Instalar pelo Google Play</string>
+    <string name="availability_update_action">Atualizar no Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Com dados</string>

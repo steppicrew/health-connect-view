@@ -476,6 +476,8 @@
     <string name="availability_missing_body">このデバイスにはヘルスコネクトがないため、表示するデータがありません。Android 14 以降ではシステム設定の一部で、それより前のバージョンでは別のアプリです。</string>
     <string name="availability_update_title">ヘルスコネクトを更新</string>
     <string name="availability_update_body">インストールされているヘルスコネクトのバージョンが古すぎるため、このアプリから読み取れません。</string>
+    <string name="availability_install_action">Google Play でインストール</string>
+    <string name="availability_update_action">Google Play で更新</string>
 
     <!-- Catalog -->
     <string name="status_has_data">データあり</string>

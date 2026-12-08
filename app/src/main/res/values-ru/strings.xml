@@ -515,6 +515,8 @@
     <string name="availability_missing_body">На этом устройстве нет Health Connect, поэтому показывать нечего. В Android 14 и новее он входит в системные настройки; в более ранних версиях это отдельное приложение.</string>
     <string name="availability_update_title">Обновите Health Connect</string>
     <string name="availability_update_body">Установленная версия Health Connect слишком старая, чтобы это приложение могло читать из неё данные.</string>
+    <string name="availability_install_action">Установить из Google Play</string>
+    <string name="availability_update_action">Обновить в Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Есть данные</string>

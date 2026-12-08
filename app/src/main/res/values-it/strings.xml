@@ -502,6 +502,8 @@
     <string name="availability_missing_body">Questo dispositivo non ha Connessione Salute, quindi non ci sono dati da mostrare. Da Android 14 in poi fa parte delle impostazioni di sistema; nelle versioni precedenti è un’app separata.</string>
     <string name="availability_update_title">Aggiorna Connessione Salute</string>
     <string name="availability_update_body">La versione installata di Connessione Salute è troppo vecchia perché questa app possa leggerne i dati.</string>
+    <string name="availability_install_action">Installa da Google Play</string>
+    <string name="availability_update_action">Aggiorna su Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Con dati</string>

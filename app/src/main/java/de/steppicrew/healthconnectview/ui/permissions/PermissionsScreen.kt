@@ -1,5 +1,7 @@
 package de.steppicrew.healthconnectview.ui.permissions
 
+import android.content.ActivityNotFoundException
+import androidx.core.net.toUri
 import androidx.annotation.StringRes
 import androidx.health.connect.client.HealthConnectClient
 import androidx.compose.ui.platform.LocalContext
@@ -69,8 +71,10 @@ fun PermissionsScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
-    // Health Connect grants happen in its own UI, so state is re-read on every return.
+    // Health Connect grants happen in its own UI, so state is re-read on every return -- and
+    // so is whether it is installed, after a trip to the Play Store.
     OnResume { viewModel.onPermissionResult() }
 
     Scaffold(
@@ -87,6 +91,8 @@ fun PermissionsScreen(
                 title = stringResource(R.string.availability_missing_title),
                 body = stringResource(R.string.availability_missing_body),
                 modifier = Modifier.padding(padding),
+                actionLabel = stringResource(R.string.availability_install_action),
+                onAction = { openHealthConnectInStore(context) },
             )
 
             state.availability == Availability.UpdateRequired -> MessageView(
@@ -94,6 +100,8 @@ fun PermissionsScreen(
                 title = stringResource(R.string.availability_update_title),
                 body = stringResource(R.string.availability_update_body),
                 modifier = Modifier.padding(padding),
+                actionLabel = stringResource(R.string.availability_update_action),
+                onAction = { openHealthConnectInStore(context) },
             )
 
             else -> PermissionList(
@@ -382,3 +390,29 @@ private fun Context.openOwnHealthPermissions(permissionName: String) {
         if (catching { startActivity(intent) }.isSuccess) return
     }
 }
+
+
+/**
+ * Health Connect's page in the Play Store, to install or update it: a separate app before
+ * Android 14. The onboarding parameter is the one Health Connect's own documentation gives,
+ * so the installed app opens on its setup. Without a Play Store, the same page on the web.
+ * The store or browser loads it; this app makes no connection of its own.
+ */
+private fun openHealthConnectInStore(context: Context) {
+    val store = Intent(Intent.ACTION_VIEW, "market://details?id=$HEALTH_CONNECT_PACKAGE&url=healthconnect%3A%2F%2Fonboarding".toUri())
+        .setPackage("com.android.vending")
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val web = Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$HEALTH_CONNECT_PACKAGE".toUri())
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(store)
+    } catch (_: ActivityNotFoundException) {
+        try {
+            context.startActivity(web)
+        } catch (_: ActivityNotFoundException) {
+            // Neither a store nor a browser: the message above still says what is missing.
+        }
+    }
+}
+
+private const val HEALTH_CONNECT_PACKAGE = "com.google.android.apps.healthdata"

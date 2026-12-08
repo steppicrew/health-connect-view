@@ -502,6 +502,8 @@
     <string name="availability_missing_body">Cet appareil ne dispose pas de Santé Connect, il n’y a donc aucune donnée à afficher. Sous Android 14 et versions ultérieures, il fait partie des paramètres système ; sur les versions antérieures, c’est une application distincte.</string>
     <string name="availability_update_title">Mettre à jour Santé Connect</string>
     <string name="availability_update_body">La version installée de Santé Connect est trop ancienne pour que cette application puisse la lire.</string>
+    <string name="availability_install_action">Installer depuis Google Play</string>
+    <string name="availability_update_action">Mettre à jour sur Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Contient des données</string>

@@ -489,6 +489,8 @@
     <string name="availability_missing_body">Dit apparaat heeft geen Health Connect, dus er zijn geen gegevens om te tonen. Vanaf Android 14 maakt het deel uit van de systeeminstellingen; in oudere versies is het een aparte app.</string>
     <string name="availability_update_title">Health Connect bijwerken</string>
     <string name="availability_update_body">De geïnstalleerde versie van Health Connect is te oud om er met deze app uit te lezen.</string>
+    <string name="availability_install_action">Installeren via Google Play</string>
+    <string name="availability_update_action">Bijwerken via Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Bevat gegevens</string>

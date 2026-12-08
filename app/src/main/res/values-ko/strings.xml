@@ -476,6 +476,8 @@
     <string name="availability_missing_body">이 기기에는 헬스 커넥트가 없으므로 표시할 데이터가 없습니다. Android 14 이상에서는 시스템 설정의 일부이며, 이전 버전에서는 별도의 앱입니다.</string>
     <string name="availability_update_title">헬스 커넥트 업데이트</string>
     <string name="availability_update_body">설치된 헬스 커넥트 버전이 너무 오래되어 이 앱에서 읽을 수 없습니다.</string>
+    <string name="availability_install_action">Google Play에서 설치</string>
+    <string name="availability_update_action">Google Play에서 업데이트</string>
 
     <!-- Catalog -->
     <string name="status_has_data">데이터 있음</string>

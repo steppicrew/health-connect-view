@@ -59,7 +59,7 @@ android {
 
     defaultConfig {
         applicationId = "de.steppicrew.healthconnectview"
-        minSdk = 26
+        minSdk = 28
         targetSdk = 37
         versionCode = 37
         versionName = "1.15.0"

@@ -520,6 +520,8 @@
     <string name="availability_missing_body">This device has no Health Connect provider, so there is no data to show. On Android 14 and later it is part of system settings; on older versions it is a separate app.</string>
     <string name="availability_update_title">Update Health Connect</string>
     <string name="availability_update_body">The installed version of Health Connect is too old for this app to read from it.</string>
+    <string name="availability_install_action">Install from Google Play</string>
+    <string name="availability_update_action">Update in Google Play</string>
 
     <!-- Catalog -->
     <string name="status_has_data">Has data</string>
