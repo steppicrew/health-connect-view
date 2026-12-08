@@ -1,1 +1,1 @@
-1.15.0 — Hartslagvariabiliteit, Ademhalingsfrequentie, Zuurstofverzadiging en Afwijking huidtemperatuur tonen in de dagweergave de hele nacht, op basis van je slaap. Hartslagvariabiliteit zet het nachtgemiddelde af tegen je gebruikelijke bereik. Rusthartslag en Hartslagvariabiliteit tonen de laatste waarde tot die van vandaag binnen is. Sneller na installatie en bij het bladeren.
+1.16.0 — Ontbreekt Health Connect of is het verouderd, dan opent de app nu met één tik de pagina in Google Play. De app vereist nu Android 9 of hoger, net als Health Connect zelf.

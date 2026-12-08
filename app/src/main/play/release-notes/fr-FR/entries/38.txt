@@ -1,0 +1,1 @@
+1.16.0 — Si Santé Connect manque ou n’est pas à jour, l’application ouvre désormais sa page Google Play en un geste. L’application nécessite désormais Android 9 ou version ultérieure, comme Santé Connect.

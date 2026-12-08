@@ -1,0 +1,1 @@
+1.16.0 — Health Connect yoksa veya eskiyse uygulama artık tek dokunuşla Google Play sayfasını açar. Uygulama artık Health Connect gibi Android 9 veya üstünü gerektirir.

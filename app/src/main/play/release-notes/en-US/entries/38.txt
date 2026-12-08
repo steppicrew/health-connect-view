@@ -1,0 +1,1 @@
+1.16.0 — Where Health Connect is missing or out of date, the app now opens its page in Google Play with one tap. The app now needs Android 9 or later, as Health Connect itself does.

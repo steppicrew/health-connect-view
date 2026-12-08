@@ -1,0 +1,1 @@
+1.16.0 — Se Connessione Salute manca o non è aggiornata, l’app apre ora la sua pagina su Google Play con un tocco. L’app ora richiede Android 9 o versioni successive, come Connessione Salute.

@@ -1,0 +1,1 @@
+1.16.0 — 如果缺少 Health Connect 或版本過舊，應用程式現在可一鍵開啟其 Google Play 頁面。 應用程式現在需要 Android 9 以上版本，與 Health Connect 相同。

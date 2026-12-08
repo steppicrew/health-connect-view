@@ -1,0 +1,1 @@
+1.16.0 — Health Connect न हो या पुराना हो, तो ऐप अब एक टैप में Google Play पर उसका पेज खोलता है। ऐप को अब Health Connect की तरह Android 9 या नया चाहिए।

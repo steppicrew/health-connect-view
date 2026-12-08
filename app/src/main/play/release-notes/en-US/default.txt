@@ -1,1 +1,1 @@
-1.15.0 — Heart rate variability, Respiratory rate, Oxygen saturation and Skin temperature change show the whole night on the day view, taken from your sleep. Heart rate variability sets the night’s average against your usual range. Resting heart rate and Heart rate variability show the last value until today’s arrives. Faster after installing and when paging through days.
+1.16.0 — Where Health Connect is missing or out of date, the app now opens its page in Google Play with one tap. The app now needs Android 9 or later, as Health Connect itself does.

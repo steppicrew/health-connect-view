@@ -98,6 +98,7 @@ fun WhatsNewCard(modifier: Modifier = Modifier) {
 
 /** Each versionCode with new features, and the text naming them; see [WhatsNewCard]. */
 private val WHATS_NEW: Map<Int, Int> = mapOf(
+    38 to R.string.whats_new_38,
     37 to R.string.whats_new_37,
     36 to R.string.whats_new_36,
     35 to R.string.whats_new_35,

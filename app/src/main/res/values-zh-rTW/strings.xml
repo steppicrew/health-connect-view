@@ -594,6 +594,7 @@
     <string name="settings_birth_year_remove">移除</string>
     <string name="whats_new_title">新功能</string>
     <string name="whats_new_18">• 運動：偵測並扣除休息，只計算運動時間，統計中顯示最低和最高心率。\n• 每次運動的心率區間：每個區間的時間，以及由時長和強度得出的負荷。\n• 運動之後：之後五分鐘的心率，以及在測量足夠時 1 分鐘和 2 分鐘後下降了多少。各圈在圖表上標出。\n• 一張圖表中可顯示多條線，用標籤開關：騎乘時的心率、速度和海拔；夜間的呼吸速率、SpO₂ 和 HRV。\n• 較大資訊卡（Pro）：昨晚的睡眠階段搭配您選擇的曲線，以及以曲線顯示的最近運動。\n• 輕觸日期可從日曆中選擇一天，向下拉動頁面可重新載入。</string>
+    <string name="whats_new_38">• 如果缺少 Health Connect 或版本過舊，應用程式現在可一鍵開啟其 Google Play 頁面。\n• 應用程式現在需要 Android 9 以上版本，與 Health Connect 相同。</string>
     <string name="whats_new_37">• 心率變異度、呼吸速率、血氧飽和度和皮膚溫度變化的日檢視現在會根據您的睡眠顯示整晚；「全天」可切回日曆日。\n• 心率變異度會將夜間平均值與您的平常範圍比較。\n• 今天的資料送達前，靜止心率和心率變異度會顯示最近一次的值。\n• 安裝後和切換日期時更快。</string>
     <string name="whats_new_36">• 開啟「減少向 Health Connect 的要求」後，資訊主頁在 5 分鐘後只讀取有變更的資料——每次返回只需幾次要求，而不是數百次。\n• 兩個應用程式以不同時間記錄同一晚時，不再顯示為時間變更。</string>
     <string name="whats_new_35">• 「資料」下的兩個新設定可減少向 Health Connect 的要求：「在記憶體中保留先前的日子」讓切換畫面更快，「減少向 Health Connect 的要求」在返回後 5 分鐘內保留資訊主頁。\n• 當應用程式要求過於頻繁、Health Connect 暫停要求時，應用程式現在會說明情況，而不是顯示沒有資料。\n• 載入時離開的畫面會在您返回時重新讀取資料。</string>

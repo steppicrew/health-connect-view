@@ -1,1 +1,1 @@
-1.15.0 — Zmienność rytmu serca, Częstość oddechów, Saturacja i Zmiana temperatury skóry pokazują w widoku dnia całą noc, ustaloną na podstawie snu. Zmienność rytmu serca zestawia średnią z nocy z Twoim zwykłym zakresem. Tętno spoczynkowe i Zmienność rytmu serca pokazują ostatnią wartość do czasu dzisiejszej. Szybciej po instalacji i przy przewijaniu dni.
+1.16.0 — Gdy brakuje Health Connect lub jest nieaktualne, aplikacja otwiera teraz jednym dotknięciem jego stronę w Google Play. Aplikacja wymaga teraz Androida 9 lub nowszego, tak jak samo Health Connect.

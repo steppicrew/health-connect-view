@@ -1,0 +1,1 @@
+1.16.0 — Ontbreekt Health Connect of is het verouderd, dan opent de app nu met één tik de pagina in Google Play. De app vereist nu Android 9 of hoger, net als Health Connect zelf.

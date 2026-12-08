@@ -1,0 +1,1 @@
+1.16.0 — Gdy brakuje Health Connect lub jest nieaktualne, aplikacja otwiera teraz jednym dotknięciem jego stronę w Google Play. Aplikacja wymaga teraz Androida 9 lub nowszego, tak jak samo Health Connect.

@@ -1,0 +1,1 @@
+1.16.0 — Se o Conexão Saúde estiver ausente ou desatualizado, o app agora abre a página dele no Google Play com um toque. O app agora exige Android 9 ou mais recente, como o próprio Conexão Saúde.
