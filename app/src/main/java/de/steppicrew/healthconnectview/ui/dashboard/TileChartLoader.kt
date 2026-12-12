@@ -498,7 +498,23 @@ internal class TileChartLoader(
         }
 
         stepDone(chartWeight) // the chart
-        val aggregatedTotal = if (metric != null) {
+        // One app's own day, summed from its records. Health Connect's total for a single
+        // writer is still cut by the priority between writers: on 09.12.2026 a watch app's 54
+        // step records, none overlapping, added up to 1,217 -- the figure the app itself
+        // showed -- while the aggregate filtered to that app alone gave 1,115, its minutes
+        // shared with the phone's own step counter dropped. One writer cannot overlap itself,
+        // so its sum is its total. Within a day only: across weeks that is thousands of reads.
+        val ownTotal = if (metric != null && source != null && span == Span.DAY && spec.tile.cumulativeIntraday) {
+            catching {
+                repository.read(spec.type, span.instantFilter(offset, today, dayZone), origins = origins)
+                    .flatMap { spec.pointsOf(it) }
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { points -> spec.combine(points.map { it.value }) }
+            }.getOrNull()
+        } else {
+            null
+        }
+        val aggregatedTotal = ownTotal ?: if (metric != null) {
             val buckets = periodBuckets
             val platform = if (buckets != null && spec.tile.cumulativeIntraday) {
                 totalFromBuckets(metric, buckets, span, offset, origins)

@@ -1319,7 +1319,11 @@ class DashboardViewModel(
         source: String?,
         reads: Reads,
     ): Double? {
-        val total = reads.attempt { repository.total(metric, dayTotalFilter(date), origins) }
+        // One app's own records summed first, for a quantity that adds up: the aggregate
+        // filtered to one writer still drops minutes another writer has priority for
+        // (09.12.2026: 1,115 against the app's own 1,217). See TileChartLoader's ownTotal.
+        val own = if (source != null && spec.tile.cumulativeIntraday) sumOwnRecords(spec, date, origins) else null
+        val total = own ?: reads.attempt { repository.total(metric, dayTotalFilter(date), origins) }
             // Aggregation returns nothing for an interval as wide as its own bucket -- an
             // app posting one whole-day summary record. Summing that one app's records is
             // safe because a single writer cannot overlap itself; never for the combined
