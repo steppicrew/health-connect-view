@@ -739,6 +739,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Totali settimanali, senza duplicati secondo Connessione Salute</string>
     <string name="chart_source_cumulative">Totale progressivo nel corso della giornata, senza duplicati secondo Connessione Salute</string>
+    <string name="chart_source_cumulative_own">Totale progressivo nel corso della giornata, dalle voci di questa app</string>
     <string name="chart_shape_from">Andamento: %1$s · Totale: tutte le fonti</string>
     <string name="chart_source_cumulative_scaled">Totale progressivo nel corso della giornata. Il valore finale è il totale senza duplicati; i punti intermedi sono ripartiti, perché un’app riporta un valore per l’intera giornata anziché singole voci.</string>
     <string name="chart_goal_reached_at">Obiettivo di %1$s raggiunto alle %2$s</string>

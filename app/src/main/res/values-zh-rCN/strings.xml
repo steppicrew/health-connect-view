@@ -695,6 +695,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">每周总计，已由 Health Connect 去重</string>
     <string name="chart_source_cumulative">全天累计总计，已由 Health Connect 去重</string>
+    <string name="chart_source_cumulative_own">全天累计总计，来自此应用自己的记录</string>
     <string name="chart_shape_from">变化：%1$s · 总计：所有来源</string>
     <string name="chart_source_cumulative_scaled">全天累计总计。最终值为去重后的总计；中间各点为按比例分配的值，因为某个应用报告的是全天的一个数值，而不是单独的条目。</string>
     <string name="chart_goal_reached_at">已于 %2$s 达成 %1$s 的目标</string>

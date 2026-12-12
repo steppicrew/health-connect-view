@@ -695,6 +695,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">1 週間の合計（ヘルスコネクトが重複を除外）</string>
     <string name="chart_source_cumulative">1 日の累計（ヘルスコネクトが重複を除外）</string>
+    <string name="chart_source_cumulative_own">1 日の累計（このアプリ自身の記録から）</string>
     <string name="chart_shape_from">推移: %1$s · 合計: すべてのソース</string>
     <string name="chart_source_cumulative_scaled">1 日の累計。最終値は重複を除外した合計です。途中の点は按分しています。あるアプリが個々の記録ではなく 1 日分の数値を報告しているためです。</string>
     <string name="chart_goal_reached_at">目標 %1$s を %2$s に達成</string>

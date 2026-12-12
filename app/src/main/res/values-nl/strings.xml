@@ -717,6 +717,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Weektotalen, ontdubbeld door Health Connect</string>
     <string name="chart_source_cumulative">Lopend totaal door de dag, ontdubbeld door Health Connect</string>
+    <string name="chart_source_cumulative_own">Lopend totaal door de dag, uit de eigen gegevens van deze app</string>
     <string name="chart_shape_from">Verloop: %1$s · Totaal: alle bronnen</string>
     <string name="chart_source_cumulative_scaled">Lopend totaal door de dag. De eindwaarde is het ontdubbelde totaal; de punten daartussen zijn verdeeld, omdat één app een cijfer voor de hele dag doorgeeft in plaats van losse invoer.</string>
     <string name="chart_goal_reached_at">Doel van %1$s bereikt om %2$s</string>

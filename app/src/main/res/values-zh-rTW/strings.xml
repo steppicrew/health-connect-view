@@ -695,6 +695,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">每週總計，已由 Health Connect 去除重複</string>
     <string name="chart_source_cumulative">全天累計總計，已由 Health Connect 去除重複</string>
+    <string name="chart_source_cumulative_own">全天累計總計，來自此應用程式自己的記錄</string>
     <string name="chart_shape_from">變化：%1$s · 總計：所有來源</string>
     <string name="chart_source_cumulative_scaled">全天累計總計。最終值為去除重複後的總計；中間各點為依比例分配的數值，因為某個應用程式回報的是全天的單一數值，而不是個別項目。</string>
     <string name="chart_goal_reached_at">已於 %2$s 達成 %1$s 的目標</string>

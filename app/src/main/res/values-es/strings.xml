@@ -739,6 +739,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Totales semanales, sin duplicados según Health Connect</string>
     <string name="chart_source_cumulative">Total acumulado a lo largo del día, sin duplicados según Health Connect</string>
+    <string name="chart_source_cumulative_own">Total acumulado a lo largo del día, a partir de los registros de esta app</string>
     <string name="chart_shape_from">Evolución: %1$s · Total: todas las fuentes</string>
     <string name="chart_source_cumulative_scaled">Total acumulado a lo largo del día. El valor final es el total sin duplicados; los puntos intermedios son un reparto, porque una aplicación informa de una cifra para todo el día en lugar de entradas individuales.</string>
     <string name="chart_goal_reached_at">Objetivo de %1$s alcanzado a las %2$s</string>

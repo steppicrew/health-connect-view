@@ -711,6 +711,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Wochensummen, von Health Connect entdoppelt</string>
     <string name="chart_source_cumulative">Laufende Summe über den Tag, von Health Connect entdoppelt</string>
+    <string name="chart_source_cumulative_own">Laufende Summe über den Tag, aus den Einträgen dieser App</string>
     <string name="chart_shape_from">Verlauf: %1$s · Summe: alle Quellen</string>
     <string name="chart_source_cumulative_scaled">Laufende Summe über den Tag. Der Endwert ist die entdoppelte Summe; die Punkte dazwischen sind aufgeteilt, weil eine App einen Tageswert statt einzelner Einträge meldet.</string>
     <string name="chart_goal_reached_at">Ziel von %1$s um %2$s erreicht</string>

@@ -717,6 +717,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Haftalık toplamlar, Health Connect tarafından tekilleştirildi</string>
     <string name="chart_source_cumulative">Gün boyunca kümülatif toplam, Health Connect tarafından tekilleştirildi</string>
+    <string name="chart_source_cumulative_own">Gün boyunca kümülatif toplam, bu uygulamanın kendi kayıtlarından</string>
     <string name="chart_shape_from">Seyir: %1$s · Toplam: tüm kaynaklar</string>
     <string name="chart_source_cumulative_scaled">Gün boyunca kümülatif toplam. Son değer tekilleştirilmiş toplamdır; aradaki noktalar paylaştırılmıştır, çünkü bir uygulama ayrı girişler yerine tüm gün için tek bir değer bildiriyor.</string>
     <string name="chart_goal_reached_at">%1$s hedefine %2$s saatinde ulaşıldı</string>

@@ -222,6 +222,8 @@ data class TileDetailData(
      * total. The end value and the timing are right; the points between are apportioned.
      */
     val approximated: Boolean,
+    /** The total is one app's own records added up, not Health Connect's aggregate. */
+    val ownRecords: Boolean = false,
     /** The night and the week against its usual range, for a type judged night by night. */
     val hrv: HrvSummary? = null,
     /** Per point of [points], where it sits against its usual range; empty for other types. */

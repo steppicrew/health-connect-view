@@ -695,6 +695,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Total mingguan, tanpa duplikat menurut Health Connect</string>
     <string name="chart_source_cumulative">Total berjalan sepanjang hari, tanpa duplikat menurut Health Connect</string>
+    <string name="chart_source_cumulative_own">Total berjalan sepanjang hari, dari entri aplikasi ini sendiri</string>
     <string name="chart_shape_from">Perkembangan: %1$s · Total: semua sumber</string>
     <string name="chart_source_cumulative_scaled">Total berjalan sepanjang hari. Nilai akhirnya adalah total tanpa duplikat; titik di antaranya dibagi rata, karena satu aplikasi melaporkan angka sehari penuh, bukan entri terpisah.</string>
     <string name="chart_goal_reached_at">Target %1$s tercapai pukul %2$s</string>

@@ -717,6 +717,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">हफ़्ते का कुल, Health Connect ने डुप्लीकेट हटाए</string>
     <string name="chart_source_cumulative">दिन भर का बढ़ता हुआ कुल, Health Connect ने डुप्लीकेट हटाए</string>
+    <string name="chart_source_cumulative_own">दिन भर का बढ़ता हुआ कुल, इसी ऐप की प्रविष्टियों से</string>
     <string name="chart_shape_from">बदलाव: %1$s · कुल: सभी सोर्स</string>
     <string name="chart_source_cumulative_scaled">दिन भर का बढ़ता हुआ कुल। आखिरी वैल्यू डुप्लीकेट हटाया गया कुल है; बीच के पॉइंट बांटे गए हैं, क्योंकि एक ऐप अलग-अलग एंट्री के बजाय पूरे दिन का एक आंकड़ा भेजता है।</string>
     <string name="chart_goal_reached_at">%1$s का लक्ष्य %2$s पर पूरा हुआ</string>

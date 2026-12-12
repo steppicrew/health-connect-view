@@ -695,6 +695,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">주간 합계, 헬스 커넥트가 중복 제거</string>
     <string name="chart_source_cumulative">하루 동안의 누적 합계, 헬스 커넥트가 중복 제거</string>
+    <string name="chart_source_cumulative_own">하루 동안의 누적 합계, 이 앱 자체의 기록 기준</string>
     <string name="chart_shape_from">추이: %1$s · 합계: 모든 소스</string>
     <string name="chart_source_cumulative_scaled">하루 동안의 누적 합계입니다. 최종값은 중복이 제거된 합계이며, 중간 지점은 배분한 값입니다. 한 앱이 개별 항목 대신 하루 전체의 수치를 보고하기 때문입니다.</string>
     <string name="chart_goal_reached_at">목표 %1$s을(를) %2$s에 달성</string>

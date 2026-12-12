@@ -761,6 +761,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Итоги за неделю, без дубликатов по данным Health Connect</string>
     <string name="chart_source_cumulative">Нарастающий итог за день, без дубликатов по данным Health Connect</string>
+    <string name="chart_source_cumulative_own">Нарастающий итог за день по записям этого приложения</string>
     <string name="chart_shape_from">Динамика: %1$s · Итог: все источники</string>
     <string name="chart_source_cumulative_scaled">Нарастающий итог за день. Конечное значение — итог без дубликатов; промежуточные точки распределены, потому что одно приложение передаёт значение за весь день, а не отдельные записи.</string>
     <string name="chart_goal_reached_at">Цель %1$s достигнута в %2$s</string>

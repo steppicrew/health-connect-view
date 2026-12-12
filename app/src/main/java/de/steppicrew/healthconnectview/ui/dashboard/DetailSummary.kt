@@ -293,6 +293,7 @@ internal fun SpanSummary(
                         data.sessionCaption != null -> data.sessionCaption
                         shown.nightPoints.isNotEmpty() -> R.string.chart_source_hrv_nights
                         data.hrv != null && data.extent == null -> R.string.chart_source_hrv
+                        data.cumulative && data.ownRecords -> R.string.chart_source_cumulative_own
                         data.approximated -> R.string.chart_source_cumulative_scaled
                         data.cumulative -> R.string.chart_source_cumulative
                         data.aggregated && data.weeklyBuckets && data.spec.isAveraged ->

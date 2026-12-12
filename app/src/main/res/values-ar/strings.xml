@@ -805,6 +805,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">المجاميع الأسبوعية، بعد إزالة التكرار بواسطة Health Connect</string>
     <string name="chart_source_cumulative">الإجمالي التراكمي على مدار اليوم، بعد إزالة التكرار بواسطة Health Connect</string>
+    <string name="chart_source_cumulative_own">الإجمالي التراكمي على مدار اليوم، من إدخالات هذا التطبيق نفسه</string>
     <string name="chart_shape_from">المسار: %1$s · الإجمالي: كل المصادر</string>
     <string name="chart_source_cumulative_scaled">الإجمالي التراكمي على مدار اليوم. القيمة النهائية هي الإجمالي بعد إزالة التكرار؛ أما النقاط بينهما فموزّعة تقديريًا، لأن أحد التطبيقات يرسل قيمة لليوم كله بدلًا من إدخالات منفصلة.</string>
     <string name="chart_goal_reached_at">تم بلوغ هدف %1$s عند %2$s</string>

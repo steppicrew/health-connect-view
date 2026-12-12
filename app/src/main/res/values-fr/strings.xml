@@ -739,6 +739,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Totaux hebdomadaires, dédoublonnés par Santé Connect</string>
     <string name="chart_source_cumulative">Cumul au fil de la journée, dédoublonné par Santé Connect</string>
+    <string name="chart_source_cumulative_own">Cumul au fil de la journée, à partir des entrées de cette appli</string>
     <string name="chart_shape_from">Évolution : %1$s · Total : toutes les sources</string>
     <string name="chart_source_cumulative_scaled">Cumul au fil de la journée. La valeur finale est le total dédoublonné ; les points intermédiaires sont répartis, car une application fournit un chiffre pour toute la journée plutôt que des entrées individuelles.</string>
     <string name="chart_goal_reached_at">Objectif de %1$s atteint à %2$s</string>

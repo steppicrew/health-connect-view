@@ -936,6 +936,7 @@ internal class TileChartLoader(
             day = span.startDate(offset, today).takeIf { span == Span.DAY },
             heartRateLocked = sessionKind != null && !heartRateGranted,
             approximated = approximated,
+            ownRecords = ownTotal != null,
             hrv = hrvSummary,
             pointStandings = pointStandings,
             // Each night behind the weekly line, over a week or four. A year would be 365 dots

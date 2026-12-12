@@ -761,6 +761,7 @@
     </plurals>
     <string name="chart_source_aggregated_weekly">Sumy tygodniowe, bez duplikatów według Health Connect</string>
     <string name="chart_source_cumulative">Suma narastająca w ciągu dnia, bez duplikatów według Health Connect</string>
+    <string name="chart_source_cumulative_own">Suma narastająca w ciągu dnia, z wpisów tej aplikacji</string>
     <string name="chart_shape_from">Przebieg: %1$s · Suma: wszystkie źródła</string>
     <string name="chart_source_cumulative_scaled">Suma narastająca w ciągu dnia. Wartość końcowa to suma bez duplikatów; punkty pośrednie są rozłożone proporcjonalnie, ponieważ jedna aplikacja podaje wartość za cały dzień zamiast pojedynczych wpisów.</string>
     <string name="chart_goal_reached_at">Cel %1$s osiągnięty o %2$s</string>
