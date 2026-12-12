@@ -20,11 +20,15 @@ data class TallyRecord(val origin: String, val end: Instant, val value: Double)
  *
  * One writer cannot overlap itself, so its own records summed are a floor the deduplicated
  * total can never truly be below -- the same reasoning that lets a single selected source be
- * summed. Writers are compared, never added, so nothing is double-counted. Days without a
- * record reaching past now are left entirely to the platform.
+ * summed. Writers are compared, never added, so nothing is double-counted.
+ *
+ * Held for every one of today's records, not only one reaching past now: a user's steps today
+ * read 8,143 combined while Health Connect's own screen said 8,709 (08.12.2026), and the
+ * platform's priority between writers can cut one app's itemised steps as well (09.12.2026:
+ * 1,115 of a watch app's 1,217). Whatever one app has counted so far is shown at least.
  */
-fun openTally(records: List<TallyRecord>, now: Instant): Double? {
-    if (records.none { it.end.isAfter(now) }) return null
+fun openTally(records: List<TallyRecord>): Double? {
+    if (records.isEmpty()) return null
     return records.groupBy { it.origin }.values.maxOf { group -> group.sumOf { it.value } }
 }
 
@@ -33,7 +37,6 @@ suspend fun HealthRepository.openTally(
     spec: RecordTypeSpec<*>,
     origins: Set<DataOrigin>,
     today: LocalDate = LocalDate.now(),
-    now: Instant = Instant.now(),
 ): Double? {
     if (spec.aggregate == null || spec.isAveraged || spec.endTime == null) return null
     val records = mutableListOf<TallyRecord>()
@@ -46,7 +49,7 @@ suspend fun HealthRepository.openTally(
             )
         }
     }
-    return openTally(records, now)
+    return openTally(records)
 }
 
 /** The larger of the platform's total and [floor], keeping the platform's when there is none. */

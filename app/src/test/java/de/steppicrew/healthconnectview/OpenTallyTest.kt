@@ -23,14 +23,15 @@ class OpenTallyTest {
 
     @Test
     fun `a record reaching past now sets the floor`() {
-        val tally = openTally(listOf(TallyRecord("garmin", laterToday, 906.0)), now)
+        val tally = openTally(listOf(TallyRecord("garmin", laterToday, 906.0)))
         assertEquals(906.0, tally!!, 0.0)
         assertEquals(906.0, atLeast(786.0, tally)!!, 0.0)
     }
 
     @Test
-    fun `a day whose records have all ended is left to the platform`() {
-        assertNull(openTally(listOf(TallyRecord("garmin", earlier, 906.0)), now))
+    fun `records that have all ended set the floor too`() {
+        assertEquals(906.0, openTally(listOf(TallyRecord("garmin", earlier, 906.0)))!!, 0.0)
+        assertNull(openTally(emptyList()))
     }
 
     @Test
@@ -41,7 +42,6 @@ class OpenTallyTest {
                 TallyRecord("sync", earlier, 500.0),
                 TallyRecord("sync", earlier, 300.0),
             ),
-            now,
         )
         assertEquals(906.0, tally!!, 0.0)
     }
