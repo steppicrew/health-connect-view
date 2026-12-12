@@ -1,0 +1,1 @@
+1.16.1 — Gdy jako źródło wybrana jest jedna aplikacja, suma dnia zgadza się teraz z jej własnym licznikiem; Health Connect pomijał część jej wpisów. Dzisiejsza suma nigdy nie jest niższa niż to, co dotąd policzyła jedna aplikacja.

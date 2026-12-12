@@ -1,1 +1,3 @@
+1.16.1 — Com um só app escolhido como fonte, o total do dia agora bate com a contagem do próprio app; o Conexão Saúde deixava de fora parte dos registros. O total de hoje nunca fica abaixo do que um app já contou.
+
 1.16.0 — Se o Conexão Saúde estiver ausente ou desatualizado, o app agora abre a página dele no Google Play com um toque. O app agora exige Android 9 ou mais recente, como o próprio Conexão Saúde.

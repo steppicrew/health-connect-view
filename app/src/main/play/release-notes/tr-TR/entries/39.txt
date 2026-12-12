@@ -1,0 +1,1 @@
+1.16.1 — Kaynak olarak tek bir uygulama seçildiğinde günün toplamı artık o uygulamanın kendi sayımıyla eşleşiyor; Health Connect kayıtlarının bir kısmını atlıyordu. Bugünün toplamı, bir uygulamanın şimdiye kadar saydığından asla düşük olmaz.

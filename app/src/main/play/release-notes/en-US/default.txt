@@ -1,1 +1,3 @@
+1.16.1 — With one app chosen as the source, a day's total now matches that app's own count; Health Connect had dropped some of its entries. Today's total is never below what one app has counted so far.
+
 1.16.0 — Where Health Connect is missing or out of date, the app now opens its page in Google Play with one tap. The app now needs Android 9 or later, as Health Connect itself does.

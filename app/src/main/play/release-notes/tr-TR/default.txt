@@ -1,1 +1,3 @@
+1.16.1 — Kaynak olarak tek bir uygulama seçildiğinde günün toplamı artık o uygulamanın kendi sayımıyla eşleşiyor; Health Connect kayıtlarının bir kısmını atlıyordu. Bugünün toplamı, bir uygulamanın şimdiye kadar saydığından asla düşük olmaz.
+
 1.16.0 — Health Connect yoksa veya eskiyse uygulama artık tek dokunuşla Google Play sayfasını açar. Uygulama artık Health Connect gibi Android 9 veya üstünü gerektirir.

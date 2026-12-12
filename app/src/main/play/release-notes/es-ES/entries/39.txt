@@ -1,0 +1,1 @@
+1.16.1 — Con una sola app elegida como fuente, el total del día coincide ahora con su propio recuento; Health Connect omitía parte de sus registros. El total de hoy nunca es inferior a lo que una app ha contado hasta ahora.

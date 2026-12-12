@@ -1,0 +1,1 @@
+1.16.1 — Avec une seule appli choisie comme source, le total du jour correspond désormais à son propre décompte ; Santé Connect omettait une partie de ses entrées. Le total d'aujourd'hui n'est jamais inférieur à ce qu'une appli a compté jusqu'ici.

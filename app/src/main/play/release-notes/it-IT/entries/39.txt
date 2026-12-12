@@ -1,0 +1,1 @@
+1.16.1 — Con una sola app scelta come fonte, il totale del giorno ora corrisponde al suo conteggio; Connessione Salute ne tralasciava una parte delle voci. Il totale di oggi non è mai inferiore a quanto un'app ha contato finora.

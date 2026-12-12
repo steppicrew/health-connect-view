@@ -1,0 +1,1 @@
+1.16.1 — Met één app als bron gekozen komt het dagtotaal nu overeen met de eigen telling van die app; Health Connect liet een deel van de gegevens weg. Het totaal van vandaag ligt nooit lager dan wat één app tot nu toe heeft geteld.

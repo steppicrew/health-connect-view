@@ -1,1 +1,3 @@
+1.16.1 — Gdy jako źródło wybrana jest jedna aplikacja, suma dnia zgadza się teraz z jej własnym licznikiem; Health Connect pomijał część jej wpisów. Dzisiejsza suma nigdy nie jest niższa niż to, co dotąd policzyła jedna aplikacja.
+
 1.16.0 — Gdy brakuje Health Connect lub jest nieaktualne, aplikacja otwiera teraz jednym dotknięciem jego stronę w Google Play. Aplikacja wymaga teraz Androida 9 lub nowszego, tak jak samo Health Connect.

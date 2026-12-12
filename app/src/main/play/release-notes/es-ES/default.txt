@@ -1,1 +1,3 @@
+1.16.1 — Con una sola app elegida como fuente, el total del día coincide ahora con su propio recuento; Health Connect omitía parte de sus registros. El total de hoy nunca es inferior a lo que una app ha contado hasta ahora.
+
 1.16.0 — Si falta Health Connect o está desactualizado, la app abre ahora su página de Google Play con un toque. La app ahora requiere Android 9 o posterior, igual que Health Connect.

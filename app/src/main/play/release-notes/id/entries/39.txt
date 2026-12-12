@@ -1,0 +1,1 @@
+1.16.1 — Jika satu aplikasi dipilih sebagai sumber, total harian kini sesuai dengan hitungan aplikasi itu sendiri; Health Connect sempat melewatkan sebagian entrinya. Total hari ini tidak pernah lebih rendah dari yang sudah dihitung satu aplikasi.
