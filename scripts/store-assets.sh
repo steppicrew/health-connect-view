@@ -36,20 +36,24 @@ make_icon() {
 }
 
 make_feature() {
-    need magick
-    mkdir -p "$OUT_DIR"
-    # 1024x500 feature graphic. The mark is rendered without its background plate so it
-    # sits on the gradient rather than showing a square edge.
-    rsvg-convert -w 260 -h 260 assets/icon-mark.svg -o "$OUT_DIR/.mark.png"
-    magick -size 1024x500 "gradient:#00696D-#00363A" \
-        \( "$OUT_DIR/.mark.png" \) -geometry +0-40 -gravity center -composite \
-        -gravity center -font DejaVu-Sans -pointsize 54 -fill "#E6FFFD" \
-        -annotate +0+150 "Health Connect View" \
-        -gravity center -font DejaVu-Sans -pointsize 26 -fill "#7FD8D4" \
-        -annotate +0+200 "See your health data. It never leaves your phone." \
-        "$OUT_DIR/feature-1024x500.png"
-    rm -f "$OUT_DIR/.mark.png"
-    echo "$OUT_DIR/feature-1024x500.png"
+    need rsvg-convert
+    need python3
+    # 1024x500 feature graphic for every listing language, drawn by feature_graphic.py from
+    # the app's own translations (illustrative values, not anyone's data), and copied into
+    # each listing. Play crops it to about 1.8:1 and rounds the corners, so everything that
+    # matters sits within x 90-934. The bundled Roboto is used through its own fontconfig
+    # file, so the result does not depend on the installed fonts.
+    local svg_dir="$OUT_DIR/feature" svg lang
+    rm -rf "$svg_dir"
+    python3 scripts/feature_graphic.py "$svg_dir" >/dev/null
+    for svg in "$svg_dir"/*.svg; do
+        lang="$(basename "$svg" .svg)"
+        FONTCONFIG_FILE="$ROOT_DIR/assets/fonts/fonts.conf" \
+            rsvg-convert -w 1024 -h 500 "$svg" -o "$svg_dir/$lang.png"
+        mkdir -p "app/src/main/play/listings/$lang/graphics/feature-graphic"
+        cp "$svg_dir/$lang.png" "app/src/main/play/listings/$lang/graphics/feature-graphic/feature.png"
+        echo "app/src/main/play/listings/$lang/graphics/feature-graphic/feature.png"
+    done
 }
 
 # Play rejects screenshots taller than 2:1. Most modern phones are taller than that,
