@@ -1322,13 +1322,15 @@ class DashboardViewModel(
         // One app's own records summed first, for a quantity that adds up: the aggregate
         // filtered to one writer still drops minutes another writer has priority for
         // (09.12.2026: 1,115 against the app's own 1,217). See TileChartLoader's ownTotal.
-        val own = if (source != null && spec.tile.cumulativeIntraday) sumOwnRecords(spec, date, origins) else null
+        // Also where one app wrote the whole day: its +00:00 stamps can move an hour into the
+        // aggregate's day before (16.12.2026, 196 steps short). See TileChartLoader's ownTotal.
+        val own = if (spec.tile.cumulativeIntraday) sumOwnRecords(spec, date, origins, chosen = source != null) else null
         val total = own ?: reads.attempt { repository.total(metric, dayTotalFilter(date), origins) }
             // Aggregation returns nothing for an interval as wide as its own bucket -- an
             // app posting one whole-day summary record. Summing that one app's records is
             // safe because a single writer cannot overlap itself; never for the combined
             // view, where resolving overlap is the whole point.
-            ?: source?.let { sumOwnRecords(spec, date, origins) }
+            ?: source?.let { sumOwnRecords(spec, date, origins, chosen = true) }
         // Today, a running tally labelled as the whole day is apportioned by the platform
         // and reads low; the writer's own figure is the floor. See openTally.
         return if (date == LocalDate.now()) {
@@ -1448,10 +1450,14 @@ class DashboardViewModel(
         spec: RecordTypeSpec<*>,
         date: LocalDate,
         origins: Set<DataOrigin>,
+        chosen: Boolean,
     ): Double? = catching {
         repository.read(spec.type, dayInstants(date), origins = origins)
-            .flatMap { spec.pointsOf(it) }
-            .let { points -> spec.combine(points.map { it.value }) }
+            // Unchosen, only a day one app wrote alone: several overlap, and only the
+            // aggregate resolves that.
+            .takeIf { records -> chosen || records.map { it.metadata.dataOrigin.packageName }.distinct().size == 1 }
+            ?.flatMap { spec.pointsOf(it) }
+            ?.let { points -> spec.combine(points.map { it.value }) }
     }.getOrNull()
 
     /**

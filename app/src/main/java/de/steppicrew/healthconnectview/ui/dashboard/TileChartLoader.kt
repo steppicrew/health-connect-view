@@ -504,11 +504,18 @@ internal class TileChartLoader(
         // showed -- while the aggregate filtered to that app alone gave 1,115, its minutes
         // shared with the phone's own step counter dropped. One writer cannot overlap itself,
         // so its sum is its total. Within a day only: across weeks that is thousands of reads.
-        val ownTotal = if (metric != null && source != null && span == Span.DAY && spec.tile.cumulativeIntraday) {
+        //
+        // Also where one app wrote the whole day, chosen or not: the aggregate takes records by
+        // the offset stamped on them, and a watch's app stamping +00:00 at home in Germany moved
+        // 16.12.2026's first hour into the day before -- 6,494 steps against the 6,690 listed,
+        // the 196 of 00:20-00:50 missing. Summed over the day's own window, as the list is read.
+        val ownTotal = if (metric != null && span == Span.DAY && spec.tile.cumulativeIntraday) {
             catching {
-                repository.read(spec.type, span.instantFilter(offset, today, dayZone), origins = origins)
-                    .flatMap { spec.pointsOf(it) }
-                    .takeIf { it.isNotEmpty() }
+                val records = repository.read(spec.type, dayFilter, origins = origins)
+                records.takeIf { list ->
+                    list.isNotEmpty() && (source != null || list.map { it.metadata.dataOrigin.packageName }.distinct().size == 1)
+                }?.flatMap { spec.pointsOf(it) }
+                    ?.takeIf { it.isNotEmpty() }
                     ?.let { points -> spec.combine(points.map { it.value }) }
             }.getOrNull()
         } else {
