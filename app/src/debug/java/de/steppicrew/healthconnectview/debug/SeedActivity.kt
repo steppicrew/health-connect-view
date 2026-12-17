@@ -16,6 +16,7 @@ import org.json.JSONArray
  *
  *   adb shell am start -n <pkg>/de.steppicrew.healthconnectview.debug.SeedActivity
  *
+ * With `-e utcDay <date>` it seeds a lone writer on a +00:00 clock instead; see [UtcClockSeeder].
  * With `-e dashboard default|showcase|night` it seeds nothing and sets the dashboard instead: the
  * default layout, or one of large, coloured tiles with their curves for the store's Pro
  * screenshots, which nobody can arrange by hand on an emulator run from a script. Either way
@@ -28,9 +29,12 @@ class SeedActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val dashboard = intent?.getStringExtra("dashboard")
+        val utcDay = intent?.getStringExtra("utcDay")
         lifecycleScope.launch {
             val result = runCatching {
-                if (dashboard == null) {
+                if (utcDay != null) {
+                    UtcClockSeeder.seed(this@SeedActivity, java.time.LocalDate.parse(utcDay))
+                } else if (dashboard == null) {
                     SampleDataSeeder.seed(this@SeedActivity)
                 } else {
                     val config = when {

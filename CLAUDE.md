@@ -183,6 +183,11 @@ that is a change to GMT and back overnight, and the day was drawn on GMT. Zone o
 judged per writer (`settled` in `DayZone.kt`): a writer whose stamps overlap another's, share
 none of its offsets and miss the phone's clock is set aside. On a real journey every writer
 changes its own offset.
+A writer can also stamp everything +00:00 with no other writer to outvote it (16.12.2026):
+`clockBlindWriters` sets aside one whose nights and workouts are all +00:00 within 90 days while
+the phone is on another clock. Its records still shift the platform's *aggregate* by an hour --
+the aggregate takes each record by its own offset -- so a day one app wrote alone is summed
+from its records over the day's window instead.
 
 **A series record is returned only where it starts in the range.** Read from 10 s before a
 workout's end, Health Connect left out a Health Sync heart-rate record that began 61 s before

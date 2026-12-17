@@ -76,8 +76,10 @@ suspend fun HealthRepository.recordedDayZone(date: LocalDate, phone: ZoneId = He
             stamps
         },
     )
+    val blind = catching { clockBlindWriters(date, phone) }.getOrDefault(emptySet())
     for (probe in probes) {
-        val moments = settled(catching { probe() }.getOrDefault(emptyList()), phone)
+        val stamps = catching { probe() }.getOrDefault(emptyList()).filter { it.writer !in blind }
+        val moments = settled(stamps, phone)
             .filter { (time, offset) -> time.atOffset(offset).toLocalDate() == date }
         if (moments.isNotEmpty()) return zoneOfDay(date, moments, phone)
     }
@@ -218,6 +220,38 @@ fun settled(stamps: List<Stamp>, phone: ZoneId): List<Pair<Instant, ZoneOffset>>
     }.keys
     return stamps.filter { it.writer !in outvoted }.map { it.time to it.offset }
 }
+
+/**
+ * Writers whose workouts and nights around [date] are all stamped +00:00 while the phone is on
+ * another clock: a clock that ignores the time zone, not a journey.
+ *
+ * A watch's app stamped a user's nights +00:00 at home in Germany (16.12.2026), and where it was
+ * the only app recording nights and workouts no other writer could outvote it in [settled]: the
+ * day was drawn on GMT, and its first hour fell out of a sum. A journey shows otherwise -- the
+ * same writer carries the home clock before and after it (both did, around Ecuador, 07.11.2026)
+ * -- so a quarter of a year either side tells the two apart.
+ */
+suspend fun HealthRepository.clockBlindWriters(date: LocalDate, phone: ZoneId): Set<String> {
+    val range = TimeRangeFilter.between(
+        date.minusDays(BLIND_REACH_DAYS).atStartOfDay(phone).toInstant(),
+        minOf(date.plusDays(BLIND_REACH_DAYS).atStartOfDay(phone).toInstant(), Instant.now()),
+    )
+    val stamps = read(ExerciseSessionRecord::class, range).mapNotNull { r -> stamp(r.endTime, r.endZoneOffset, r) } +
+        read(SleepSessionRecord::class, range).mapNotNull { r -> stamp(r.endTime, r.endZoneOffset, r) }
+    return clockBlind(stamps, phone)
+}
+
+/**
+ * The writers in [stamps] that stamp everything +00:00 -- what a clock without a zone writes --
+ * while the phone's clock is another. Only +00:00: a long stay elsewhere, seen from abroad,
+ * keeps one other offset for months and must still be drawn on it.
+ */
+fun clockBlind(stamps: List<Stamp>, phone: ZoneId): Set<String> =
+    stamps.groupBy { it.writer }.filter { (_, own) ->
+        own.all { it.offset == ZoneOffset.UTC } && own.none { it.offset == phone.rules.getOffset(it.time) }
+    }.keys
+
+private const val BLIND_REACH_DAYS = 90L
 
 /** Two writers' records of one night end minutes apart, not at the same instant. */
 private val OVERLAP_SLACK: Duration = Duration.ofHours(1)

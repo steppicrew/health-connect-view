@@ -8,6 +8,7 @@ import de.steppicrew.healthconnectview.health.clockChanges
 import de.steppicrew.healthconnectview.health.Stamp
 import de.steppicrew.healthconnectview.health.clockShifts
 import de.steppicrew.healthconnectview.health.settled
+import de.steppicrew.healthconnectview.health.clockBlind
 import de.steppicrew.healthconnectview.health.zoneOfDay
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -190,5 +191,45 @@ class DayZoneTest {
     private companion object {
         const val WATCH = "com.example.watch"
         const val SLEEP = "com.example.sleep"
+    }
+
+    @Test
+    fun `an app that stamps every night GMT at home is clock-blind`() {
+        val nights = (1..60).map { d ->
+            val day = LocalDate.of(2026, 10, 20).plusDays(d.toLong())
+            Stamp(OffsetDateTime.of(day.atTime(7, 0), ZoneOffset.UTC).toInstant(), ZoneOffset.UTC, "watch")
+        }
+        assertEquals(setOf("watch"), clockBlind(nights, berlin))
+    }
+
+    @Test
+    fun `an app that travelled is not clock-blind`() {
+        val home = (1..10).map { d ->
+            val day = LocalDate.of(2026, 10, 20).plusDays(d.toLong())
+            Stamp(OffsetDateTime.of(day.atTime(7, 0), germany).toInstant(), germany, "watch")
+        }
+        val away = (11..30).map { d ->
+            val day = LocalDate.of(2026, 10, 20).plusDays(d.toLong())
+            Stamp(OffsetDateTime.of(day.atTime(7, 0), here).toInstant(), here, "watch")
+        }
+        assertEquals(emptySet<String>(), clockBlind(home + away, berlin))
+    }
+
+    @Test
+    fun `a long stay abroad seen from home is not clock-blind`() {
+        val away = (1..60).map { d ->
+            val day = LocalDate.of(2026, 10, 20).plusDays(d.toLong())
+            Stamp(OffsetDateTime.of(day.atTime(7, 0), here).toInstant(), here, "watch")
+        }
+        assertEquals(emptySet<String>(), clockBlind(away, berlin))
+    }
+
+    @Test
+    fun `a user living on GMT is not clock-blind`() {
+        val nights = (1..60).map { d ->
+            val day = LocalDate.of(2026, 11, 1).plusDays(d.toLong())
+            Stamp(OffsetDateTime.of(day.atTime(7, 0), ZoneOffset.UTC).toInstant(), ZoneOffset.UTC, "watch")
+        }
+        assertEquals(emptySet<String>(), clockBlind(nights, ZoneId.of("Europe/London")))
     }
 }
