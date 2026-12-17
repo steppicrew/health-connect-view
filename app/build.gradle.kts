@@ -61,8 +61,8 @@ android {
         applicationId = "de.steppicrew.healthconnectview"
         minSdk = 28
         targetSdk = 37
-        versionCode = 39
-        versionName = "1.16.1"
+        versionCode = 40
+        versionName = "1.16.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Keep only the locales this app actually translates. Without this the APK also
         // carries roughly eighty AndroidX locales it never uses.

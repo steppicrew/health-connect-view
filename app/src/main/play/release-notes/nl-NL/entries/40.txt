@@ -1,0 +1,1 @@
+1.16.2 — Een dag die door één app alleen is vastgelegd, telt nu precies op tot wat de lijst toont, ook als die app de gegevens in UTC vastlegt: het eerste uur na middernacht ontbrak. Zo'n app verschuift een dag ook niet meer naar GMT.

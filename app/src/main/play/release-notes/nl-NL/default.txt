@@ -1,3 +1,3 @@
-1.16.1 — Met één app als bron gekozen komt het dagtotaal nu overeen met de eigen telling van die app; Health Connect liet een deel van de gegevens weg. Het totaal van vandaag ligt nooit lager dan wat één app tot nu toe heeft geteld.
+1.16.2 — Een dag die door één app alleen is vastgelegd, telt nu precies op tot wat de lijst toont, ook als die app de gegevens in UTC vastlegt: het eerste uur na middernacht ontbrak. Zo'n app verschuift een dag ook niet meer naar GMT.
 
-1.16.0 — Ontbreekt Health Connect of is het verouderd, dan opent de app nu met één tik de pagina in Google Play. De app vereist nu Android 9 of hoger, net als Health Connect zelf.
+1.16.1 — Met één app als bron gekozen komt het dagtotaal nu overeen met de eigen telling van die app; Health Connect liet een deel van de gegevens weg. Het totaal van vandaag ligt nooit lager dan wat één app tot nu toe heeft geteld.

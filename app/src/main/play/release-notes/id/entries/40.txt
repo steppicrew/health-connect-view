@@ -1,0 +1,1 @@
+1.16.2 — Hari yang hanya dicatat oleh satu aplikasi kini berjumlah persis seperti daftarnya, juga jika aplikasi itu mencatat entrinya dalam UTC: jam pertama setelah tengah malam sempat hilang. Aplikasi seperti itu juga tidak lagi memindahkan hari ke GMT.

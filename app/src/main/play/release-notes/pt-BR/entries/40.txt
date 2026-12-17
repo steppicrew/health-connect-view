@@ -1,0 +1,1 @@
+1.16.2 — Um dia registrado por um só app agora soma exatamente o que a lista mostra, também quando esse app grava os registros em UTC: faltava a primeira hora depois da meia-noite. Um app assim também não leva mais o dia para GMT.

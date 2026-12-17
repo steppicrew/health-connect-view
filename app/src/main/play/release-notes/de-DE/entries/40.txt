@@ -1,0 +1,1 @@
+1.16.2 — Ein Tag, den nur eine App aufgezeichnet hat, ergibt jetzt genau die Summe seiner Liste, auch wenn diese App ihre Einträge in Weltzeit vermerkt: Die erste Stunde nach Mitternacht fehlte. Eine solche App verschiebt einen Tag auch nicht mehr auf GMT.

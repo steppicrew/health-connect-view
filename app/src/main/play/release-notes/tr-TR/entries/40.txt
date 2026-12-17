@@ -1,0 +1,1 @@
+1.16.2 — Yalnızca tek bir uygulamanın kaydettiği bir günün toplamı artık listesinde görünenle tam olarak aynı; o uygulama kayıtlarını UTC ile işaretlese bile: gece yarısından sonraki ilk saat eksikti. Böyle bir uygulama günü artık GMT'ye de kaydırmıyor.

@@ -1,0 +1,1 @@
+1.16.2 — Dzień zapisany przez jedną aplikację sumuje się teraz dokładnie do tego, co pokazuje jego lista, także gdy ta aplikacja zapisuje wpisy w czasie UTC: brakowało pierwszej godziny po północy. Taka aplikacja nie przesuwa też już dnia na GMT.

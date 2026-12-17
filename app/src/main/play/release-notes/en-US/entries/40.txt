@@ -1,0 +1,1 @@
+1.16.2 — A day written by one app alone now totals exactly what its list shows, also where that app stamps its entries in UTC: the first hour after midnight was missing. Such an app no longer moves a day onto GMT either.

@@ -1,0 +1,1 @@
+1.16.2 — Une journée enregistrée par une seule appli totalise désormais exactement ce qu'affiche sa liste, même quand cette appli horodate ses entrées en UTC : la première heure après minuit manquait. Une telle appli ne déplace plus non plus la journée sur GMT.

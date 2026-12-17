@@ -1,0 +1,1 @@
+1.16.2 — Un giorno registrato da una sola app ora somma esattamente quanto mostra il suo elenco, anche quando l'app registra le voci in ora UTC: mancava la prima ora dopo mezzanotte. Un'app del genere non sposta più nemmeno il giorno su GMT.
